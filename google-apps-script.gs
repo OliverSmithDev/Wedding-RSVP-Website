@@ -57,13 +57,15 @@ function doGet(e) {
       const nonce = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
       CacheService.getScriptCache().put('rsvp-admin-' + nonce, '1', 120);
       result = { ok: true, nonce: nonce };
-    } else if (['responses', 'setTotal', 'setTotals', 'removeResponse', 'clearResponses'].includes(params.action) && adminPassword && params.nonce && params.proof) {
+    } else if (['responses', 'setTotal', 'setTotals', 'removeResponse', 'clearResponses'].includes(params.action) && adminPassword && params.timestamp && params.nonce && params.proof) {
       const cache = CacheService.getScriptCache();
-      const challengeKey = 'rsvp-admin-' + params.nonce;
-      if (cache.get(challengeKey)) {
-        cache.remove(challengeKey);
-        const expected = hmacHex_(params.nonce, adminPassword);
+      const nonceKey = 'rsvp-admin-' + params.nonce;
+      const timestamp = Number(params.timestamp);
+      const freshRequest = Number.isInteger(timestamp) && Math.abs(Date.now() - timestamp) <= 120000;
+      if (freshRequest && /^[A-Za-z0-9]+$/.test(params.nonce) && !cache.get(nonceKey)) {
+        const expected = hmacHex_(adminProofMessage_(params), adminPassword);
         if (constantTimeEquals_(expected, params.proof)) {
+          cache.put(nonceKey, '1', 120);
           if (params.action === 'setTotal') {
             const total = Number(params.total);
             if (Number.isInteger(total) && total >= 1 && total <= 100000) {
@@ -179,4 +181,12 @@ function parseGuestDiets_(value) {
   } catch (error) {
     return [];
   }
+}
+
+function adminProofMessage_(params) {
+  const signedKeys = ['action', 'day', 'evening', 'rowNumber', 'total']
+    .filter(key => Object.prototype.hasOwnProperty.call(params, key))
+    .sort();
+  const signedPayload = signedKeys.map(key => key + '=' + params[key]).join('&');
+  return params.timestamp + '|' + params.nonce + '|' + signedPayload;
 }
