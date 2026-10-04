@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Emily &amp; Louis – RSVP</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--bg:#FFF9EF;--ink:#293E32;--soft:#64766A;--accent:#C65C5A;--sage:#E2EEDC;--card:#FFFFFF;--line:#DCE2D5;--gold:#F0BF4F;--teal:#32836F;--lilac:#8D7BA5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#26392E;--ink:#F6F0DD;--soft:#C7D1BE;--accent:#F08A70;--sage:#3B5742;--card:#304638;--line:#536750;--gold:#F0C767;--teal:#82B9A9;--lilac:#B5B9CD}}
+:root[data-theme="dark"]{--bg:#26392E;--ink:#F6F0DD;--soft:#C7D1BE;--accent:#F08A70;--sage:#3B5742;--card:#304638;--line:#536750;--gold:#F0C767;--teal:#82B9A9;--lilac:#B5B9CD}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+.hero{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding:64px 22px 54px;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(28,54,40,.18),rgba(28,54,40,.38)),url("https://static.wixstatic.com/media/b19b35_271e06f79db0492688866ecad78d9b03~mv2.jpg/v1/fill/w_897,h_598,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/C_A_WED_36.jpg") center 48%/cover}
+.arch{width:min(420px,100%);margin:0 auto;padding:14px 12px 12px;background:transparent;border:0;border-radius:0}
+.arch p{margin:0;color:rgba(255,255,255,.96);text-shadow:0 1px 6px rgba(20,42,30,.75)}
+h1{font:italic 400 clamp(54px,17vw,84px)/.95 "Cormorant Garamond",Georgia,serif;margin:14px 0;color:var(--ink)}
+.hero h1{color:#263E32;text-shadow:0 1px 8px rgba(255,255,255,.72)}
+h1 span{display:block;font-style:normal;font-size:.45em;color:var(--accent);margin:2px 0}
+.hero>p{ text-shadow:0 1px 6px rgba(20,42,30,.8)}
+.date{margin:26px 0 4px;font-size:19px;font-weight:400}
+.hero .btn{background:var(--gold);color:#294438}
+.btn{display:inline-block;margin-top:24px;padding:14px 34px;background:var(--accent);color:#fff;border:0;border-radius:999px;font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease,filter .2s ease}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.seg label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+h2{font:500 34px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 18px;color:var(--ink)}
+section{padding:36px 0;border-top:1px solid var(--line)}
+section:nth-of-type(odd) h2{color:var(--teal)}
+section:nth-of-type(even) h2{color:var(--accent)}
+.row{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row b{font-weight:500;min-width:96px;color:var(--accent)}
+.row div{color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 20px;box-shadow:0 8px 24px rgba(41,68,56,.06)}
+label.f{display:block;margin:18px 0 6px;font-weight:500}
+input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.seg{display:flex;gap:10px}
+.seg label{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+.hide{display:none!important}
+.done{text-align:center;padding:20px 0}
+.done h3{font:italic 400 40px "Cormorant Garamond",serif;margin:0 0 8px;color:var(--accent)}
+.err{color:var(--accent);margin:12px 0 0;min-height:1.4em}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.stat b{display:block;font:500 40px/1 "Cormorant Garamond",serif;color:var(--accent)}
+.chartGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:26px}
+.chartPanel{min-width:0;padding:8px 0}
+.chartPanel h2{font-size:28px}
+.chartDisplay{display:flex;align-items:center;gap:22px}
+.pieChart{position:relative;flex:0 0 132px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--teal) 0 var(--yes-share,0%),var(--accent) var(--yes-share,0%) 100%)}
+.pieChart:after{position:absolute;inset:27%;content:"";border-radius:50%;background:var(--bg)}
+.pieChart.empty{background:conic-gradient(var(--line) 0 100%)}
+.chartLegend{display:grid;gap:10px;padding:0;margin:0;list-style:none;color:var(--soft)}
+.chartLegend li{display:grid;grid-template-columns:12px auto;align-items:center;gap:8px}
+.chartLegend b{color:var(--ink);font-weight:500}
+.legendDot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.legendDot.no{background:var(--accent)}
+.totalInput{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.totalInput input{width:150px}
+.totalInput .btn{margin:0;padding:10px 18px}
+.progressTrack{height:12px;margin-top:20px;border-radius:99px;background:var(--line);overflow:hidden}
+.progressFill{height:100%;width:0;background:var(--teal);transition:width .25s ease}
+.chartStatus{min-height:1.5em;color:var(--soft);font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.bar{display:flex;gap:10px;align-items:center;margin:8px 0}.bar i{display:block;height:10px;background:var(--teal);border-radius:5px}
+address{font-style:normal;color:var(--soft);margin:0 0 16px}
+.mapFrame{width:100%;aspect-ratio:16/10;min-height:220px;overflow:hidden;border:1px solid var(--line);border-radius:8px}
+.mapFrame iframe{display:block;width:100%;height:100%;border:0}
+.mapLink{display:inline-block;margin-top:12px;color:var(--teal);font-weight:500}
+footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(min-width:900px){#guest{max-width:1200px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:52px}#guest>.hero,#guest>footer{grid-column:1/-1}#guest>section{min-width:0}}
+@media(max-width:720px){.chartGrid{grid-template-columns:1fr;gap:10px}.chartDisplay{gap:18px}.pieChart{flex-basis:116px}}
+@media(max-width:420px){.hero{padding:48px 18px 42px}.seg{flex-direction:column}.seg label{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap" id="guest">
+  <header class="hero">
+    <div class="arch">
+      <p>Together with their families</p>
+      <h1>Emily<span>and</span>Louis</h1>
+      <p>invite you to celebrate</p>
+    </div>
+    <p class="date">Thursday, August 12, 2027</p>
+    <p style="margin:0;color:rgba(255,255,255,.9)">Marleybrook House</p>
+    <a class="btn" href="#rsvp">RSVP by April 30</a>
+  </header>
+
+  <section>
+    <h2>Day guests</h2>
+    <p style="color:var(--soft);margin:0 0 8px">Timings and details to be confirmed.</p>
+    <div class="row"><b>TBC</b><div>Arrival and welcome</div></div>
+    <div class="row"><b>TBC</b><div>Ceremony on the lawn</div></div>
+    <div class="row"><b>TBC</b><div>Drinks and garden celebrations</div></div>
+    <div class="row"><b>Dress</b><div>Garden formal. Heels sink in grass, so block heels or flats are easier.</div></div>
+  </section>
+
+  <section>
+    <h2>Evening guests</h2>
+    <p style="color:var(--soft);margin:0 0 8px">Timings and details to be confirmed.</p>
+    <div class="row"><b>TBC</b><div>Evening reception opens</div></div>
+    <div class="row"><b>TBC</b><div>Food and speeches</div></div>
+    <div class="row"><b>TBC</b><div>Dancing and celebrations</div></div>
+  </section>
+
+  <section id="rsvp">
+    <h2>Will you join us?</h2>
+    <div class="card">
+      <div id="formWrap">
+        <form id="f" novalidate>
+          <label class="f" for="name">Full name</label>
+          <input type="text" id="name" autocomplete="name">
+          <label class="f" for="email">Email</label>
+          <input type="email" id="email" autocomplete="email">
+
+          <label class="f" id="al">Attending?</label>
+          <div class="seg" role="radiogroup" aria-labelledby="al">
+            <label><input type="radio" name="a" value="yes"> Joyfully accepts</label>
+            <label><input type="radio" name="a" value="no"> Regretfully declines</label>
+          </div>
+
+          <label class="f" for="n">Party size (including you)</label>
+          <select id="n"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+          <div id="yesOnly" class="hide">
+            <select id="n"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+            <label class="f" for="diet">Dietary needs</label>
+            <select id="diet"><option>None</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Dairy-free</option><option>Nut allergy</option><option>Shellfish allergy</option><option>Halal</option><option>Kosher</option><option>Other</option></select>
+            <input type="text" id="dietOther" class="hide" placeholder="Tell us what we should know" aria-label="Other dietary needs" style="margin-top:10px">
+          </div>
+
+          <label class="f" for="note">A note for the couple (optional)</label>
+          <textarea id="note" rows="3"></textarea>
+          <div class="trap" aria-hidden="true"><label for="company">Leave this field empty</label><input type="text" id="company" tabindex="-1" autocomplete="off"></div>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" id="send" type="submit" style="width:100%;margin-top:6px">Send RSVP</button>
+        </form>
+      </div>
+      <div id="thanks" class="done hide" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Good to know</h2>
+    <div class="row"><b>Stay</b><div>A room block is held at the Vineyard Inn until May 15. Mention "Emily &amp; Louis."</div></div>
+    <div class="row"><b>Parking</b><div>Free on site. A shuttle runs from the inn every 20 minutes.</div></div>
+    <div class="row"><b>Questions</b><div>hello@emilyandlouis.example</div></div>
+  </section>
+
+  <section id="visit">
+    <h2>Find us</h2>
+    <address>Marleybrook House<br>Stourmouth Road, Canterbury<br>Kent CT3 1HP</address>
+    <div class="mapFrame"><iframe title="Map to Marleybrook House" src="https://maps.google.com/maps?q=Marleybrook%20House%2C%20Stourmouth%20Road%2C%20Canterbury%2C%20Kent%20CT3%201HP&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <a class="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Marleybrook+House%2C+Stourmouth+Road%2C+Canterbury%2C+Kent+CT3+1HP" target="_blank" rel="noopener">Open directions in Google Maps</a>
+  </section>
+
+  <footer>Emily &amp; Louis · 08.12.27<br><a id="adminLink" href="#admin" style="color:var(--accent)">Admin</a></footer>
+</main>
+<main class="wrap hide" id="admin" style="max-width:760px">
+  <header style="padding:36px 0 8px"><a href="#" style="color:var(--accent)">Back to invitation</a>
+  <h1 style="font-size:52px;margin:10px 0 0">Guest list</h1></header>
+  <form id="gate" class="card" onsubmit="return false" style="margin-top:20px">
+    <label class="f" for="pw" style="margin-top:0">Admin password</label>
+    <input type="password" id="pw" autocomplete="current-password" style="width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px">
+    <p class="err" id="pwErr" role="alert"></p>
+    <button class="btn" id="unlock" style="margin-top:0">Unlock</button>
+  </form>
+  <div id="dash" class="hide">
+  <div class="stats" id="stats"></div>
+  <button class="btn" id="lock" style="margin:18px 0 0;padding:10px 24px">Lock dashboard</button>
+  <div class="chartGrid">
+    <section class="chartPanel">
+      <h2>Guest replies</h2>
+      <div class="chartDisplay">
+        <div class="pieChart empty" id="replyPie" role="img" aria-label="No guest replies yet"></div>
+        <ul class="chartLegend"><li><span class="legendDot"></span><span>Accepted: <b id="yesPeople">0</b></span></li><li><span class="legendDot no"></span><span>Declined: <b id="noPeople">0</b></span></li></ul>
+      </div>
+    </section>
+    <section class="chartPanel">
+      <h2>Response rate</h2>
+      <label class="f" for="totalInvited" style="margin-top:0">Total guests invited</label>
+      <div class="totalInput"><input id="totalInvited" type="number" min="1" max="100000" step="1" inputmode="numeric"><button class="btn" id="saveTotal" type="button">Save total</button></div>
+      <div class="progressTrack" id="progressTrack" role="progressbar" aria-label="Guest response rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progressFill" id="progressFill"></div></div>
+      <p class="chartStatus" id="rateText">Enter the total guests invited to calculate the response rate.</p>
+      <p class="chartStatus" id="totalStatus" role="status"></p>
+    </section>
+  </div>
+  <section><h2>Dietary needs</h2><div id="meals"></div></section>
+  <section><h2>Responses</h2>
+    <button class="btn" id="csv" style="margin:0 0 14px;padding:10px 24px">Download CSV</button>
+    <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>Name</th><th>Reply</th><th>Party size</th><th>Dietary</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+    <p id="empty" style="color:var(--soft)">No replies yet. They will appear here as guests respond.</p>
+  </section>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbydUPYTyeIQbz8UHtqCzQsNZWvgFoWY3bH0RcCFAeDgtfgTEKaS3Nvxj930EmX1DwFgpw/exec';
+let rows=[],unlocked=false,totalInvited=0,adminPassword='';
+$('diet').addEventListener('change',()=>$('dietOther').classList.toggle('hide',$('diet').value!=='Other'));
+document.querySelectorAll('input[name=a]').forEach(r=>r.addEventListener('change',()=>$('yesOnly').classList.toggle('hide',document.querySelector('input[name=a]:checked').value!=='yes')));
+function route(){const adminView=location.hash==='#admin';if(!adminView){unlocked=false;rows=[];totalInvited=0;adminPassword=''}$('admin').classList.toggle('hide',!adminView);$('guest').classList.toggle('hide',adminView);$('gate').classList.toggle('hide',unlocked);$('dash').classList.toggle('hide',!unlocked)}
+function requestJsonp(params){return new Promise((resolve,reject)=>{
+ const callback='rsvpAdmin_'+Date.now()+'_'+Math.random().toString(36).slice(2),script=document.createElement('script');
+ const finish=(handler,value)=>{clearTimeout(timer);delete window[callback];script.remove();handler(value)};
+ const timer=setTimeout(()=>finish(reject,new Error('Request timed out')),15000);
+ window[callback]=data=>finish(resolve,data);script.onerror=()=>finish(reject,new Error('Could not load responses'));
+ const query=new URLSearchParams({...params,callback,t:Date.now()});script.src=RSVP_ENDPOINT+'?'+query.toString();document.head.appendChild(script)
+})}
+async function adminRequest(password,action,extra={}){
+ const challenge=await requestJsonp({action:'challenge'});
+ if(!challenge.ok||!challenge.nonce)throw new Error('Could not start admin session');
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const signature=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(challenge.nonce));
+ const proof=Array.from(new Uint8Array(signature),byte=>byte.toString(16).padStart(2,'0')).join('');
+ return requestJsonp({action,...extra,nonce:challenge.nonce,proof})
+}
+function loadAdminRows(password){return adminRequest(password,'responses')}
+$('unlock').addEventListener('click',async()=>{
+ const password=$('pw').value,button=$('unlock');
+ if(!RSVP_ENDPOINT.startsWith('https://script.google.com/macros/s/')){$('pwErr').textContent='Admin access is not configured yet.';return}
+ if(!password){$('pwErr').textContent='Enter the admin passphrase.';return}
+ button.disabled=true;button.textContent='Checking...';$('pwErr').textContent='';
+ try{const result=await loadAdminRows(password);if(!result.ok){$('pwErr').textContent='That passphrase is incorrect or admin access is not configured.';return}
+  rows=result.rows.sort((a,b)=>b.at.localeCompare(a.at));totalInvited=result.totalInvited||0;adminPassword=password;$('totalInvited').value=totalInvited||'';unlocked=true;$('pw').value='';render();route()}
+ catch(e){$('pwErr').textContent='Could not load responses. Check the connection and deployment URL.'}
+ finally{button.disabled=false;button.textContent='Unlock'}
+});
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
+addEventListener('hashchange',route);
+function showThanks(d){const f=esc(d.name.split(' ')[0]);
+ $('thanks').innerHTML=d.attending==='yes'?`<h3>See you there, ${f}!</h3><p>We saved ${d.guests} ${d.guests==1?'seat':'seats'} for you.</p>`:`<h3>We'll miss you, ${f}.</h3><p>Thank you for letting us know.</p>`;
+ $('formWrap').classList.add('hide');$('thanks').classList.remove('hide')}
+ $('f').addEventListener('submit',async e=>{
+ e.preventDefault();$('err').textContent='';
+ const a=document.querySelector('input[name=a]:checked'),name=$('name').value.trim(),email=$('email').value.trim();
+ if(!name){$('err').textContent='Enter your name so we know who replied.';return}
+ if(!/^\S+@\S+\.\S+$/.test(email)){$('err').textContent='Enter a valid email address.';return}
+ if(!a){$('err').textContent='Choose whether you can attend.';return}
+ const yes=a.value==='yes';
+ const d={name,email,attending:a.value,guests:+$('n').value,diet:yes?($('diet').value==='Other'?($('dietOther').value.trim()||'Other'):$('diet').value):'',note:$('note').value.trim(),website:$('company').value};
+ if(!RSVP_ENDPOINT.startsWith('https://script.google.com/macros/s/')){$('err').textContent='RSVP submissions are not set up yet. Please contact Emily and Louis.';return}
+ $('send').disabled=true;$('send').textContent='Sending...';
+ try{await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});showThanks(d)}
+ catch(e){$('err').textContent='Your reply could not be sent. Check your connection and try again.'}
+ finally{$('send').disabled=false;$('send').textContent='Send RSVP'}
+});
+function render(){
+ const yes=rows.filter(r=>r.attending==='yes'),no=rows.filter(r=>r.attending==='no');
+ const heads=yes.reduce((t,r)=>t+r.guests,0);
+ const noGuests=no.reduce((t,r)=>t+r.guests,0);
+ $('stats').innerHTML=[['Forms received',rows.length],['Guests accepting',heads],['Guests declining',noGuests],['Accepted replies',yes.length],['Declined replies',no.length]].map(([l,v])=>`<div class="stat"><b>${v}</b>${l}</div>`).join('');
+ const totalReplies=heads+noGuests,yesShare=totalReplies?heads/totalReplies*100:0,pie=$('replyPie');
+ $('yesPeople').textContent=heads;$('noPeople').textContent=noGuests;
+ pie.style.setProperty('--yes-share',`${yesShare}%`);pie.classList.toggle('empty',totalReplies===0);
+ pie.setAttribute('aria-label',`${heads} guests accepting and ${noGuests} guests declining`);
+ const responseRate=totalInvited?Math.min(100,totalReplies/totalInvited*100):0;
+ $('progressFill').style.width=`${responseRate}%`;
+ $('progressTrack').setAttribute('aria-valuenow',String(Math.round(responseRate)));
+ $('rateText').textContent=totalInvited?`${totalReplies} of ${totalInvited} invited guests have replied (${Math.round(responseRate)}%).`:'Enter the total guests invited to calculate the response rate.';
+ const m={};yes.forEach(r=>{if(r.diet&&r.diet!=='None'){const k=['Vegetarian','Vegan','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy','Halal','Kosher'].includes(r.diet)?r.diet:'Other';m[k]=(m[k]||0)+1}});
+ const mx=Math.max(1,...Object.values(m));
+ $('meals').innerHTML=Object.entries(m).map(([k,v])=>`<div class="bar"><span style="min-width:44px">${v}</span><i style="width:${v/mx*55}%"></i><span>${esc(k)}</span></div>`).join('')||'<p style="color:var(--soft)">No dietary needs reported yet.</p>';
+ $('empty').classList.toggle('hide',rows.length>0);
+ $('tbl').querySelector('tbody').innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}<br><small style="color:var(--soft)">${esc(r.email)}</small></td><td>${r.attending==='yes'?'Accepted':'Declined'}</td><td>${r.guests}</td><td>${esc(r.diet)}</td><td>${esc(r.note)}</td></tr>`).join('')}
+$('lock').addEventListener('click',()=>{unlocked=false;rows=[];adminPassword='';$('pw').value='';route()});
+$('saveTotal').addEventListener('click',async()=>{
+ const total=Number($('totalInvited').value),button=$('saveTotal');
+ $('totalStatus').textContent='';
+ if(!Number.isInteger(total)||total<1||total>100000){$('totalStatus').textContent='Enter a total between 1 and 100,000.';return}
+ button.disabled=true;button.textContent='Saving...';
+ try{const result=await adminRequest(adminPassword,'setTotal',{total});if(!result.ok)throw new Error('Could not save total');totalInvited=result.totalInvited;render();$('totalStatus').textContent='Total guests saved.'}
+ catch(e){$('totalStatus').textContent='Could not save the total. Check the connection and try again.'}
+ finally{button.disabled=false;button.textContent='Save total'}
+});
+$('csv').addEventListener('click',()=>{
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const csv=['Name,Email,Reply,Party size,Dietary,Note'].concat(rows.map(r=>[r.name,r.email,r.attending,r.guests,r.diet,r.note].map(q).join(','))).join('\n');
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ link.href=url;link.download='rsvp-responses.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+});
+route();
+</script>
+</body>
+</html>
