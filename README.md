@@ -11,6 +11,10 @@ Guest replies are sent to a Google Sheet through `google-apps-script.gs`. Guests
 4. Choose **Deploy > New deployment > Web app**. Set **Execute as** to yourself and **Who has access** to **Anyone**, then deploy and approve the requested permissions.
 5. Copy the deployed web app URL ending in `/exec` into `RSVP_ENDPOINT` in `index.html`.
 
+The main invitation offers both RSVP types. For separate QR codes, use the published site URL with `?guest=day#rsvp` for Day guests and `?guest=evening#rsvp` for Evening guests. Both URLs use the same form, but each submission is tagged with its invitation type.
+
+The form asks for each party member's full name. The party-size selector controls how many required name fields appear; this applies to accepted and declined replies. When a party accepts, each guest gets an individual dietary-needs selector directly below their name.
+
 The response sheet is private to its owner. The public web app accepts anonymous RSVP submissions; its admin read endpoint requires the `ADMIN_PASSWORD` property. Use a unique admin passphrase and do not share the spreadsheet itself. To change the Apps Script after deployment, update the existing deployment to a new version.
 
-The admin portal's **Total guests invited** setting is stored in the `TOTAL_INVITED` script property. Each RSVP records the party size for both accepted and declined replies, so the reply chart and response rate count the people represented by each form. After replacing `google-apps-script.gs`, deploy a new version of the existing web app deployment for this setting and the party-size update to take effect.
+The admin portal stores Day and Evening invited totals separately in the `TOTAL_INVITED_DAY` and `TOTAL_INVITED_EVENING` script properties. Its charts split responses by invitation type and accepted/declined party size. Admins can remove a single response or clear all response rows; both actions require confirmation and preserve the header and invited totals. The Sheet includes a `Guest dietary needs` column containing one dietary value per attendee. After replacing `google-apps-script.gs`, deploy a new version of the existing web app deployment for these features to take effect.

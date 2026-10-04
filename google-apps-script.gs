@@ -1,5 +1,5 @@
 const SHEET_NAME = 'RSVP Responses';
-const HEADERS = ['Submitted at', 'Name', 'Email', 'Reply', 'Guests', 'Dietary needs', 'Note'];
+const HEADERS = ['Submitted at', 'Name', 'Email', 'Reply', 'Guests', 'Dietary needs', 'Note', 'Invitation type', 'Guest names', 'Guest dietary needs'];
 
 function doPost(e) {
   try {
@@ -10,12 +10,17 @@ function doPost(e) {
     const email = clean_(response.email, 254);
     const attending = response.attending;
     const guests = Number(response.guests);
+    const guestType = response.guestType;
+    const guestNames = Array.isArray(response.guestNames) ? response.guestNames.map(name => clean_(name, 120)) : [];
+    const guestDiets = Array.isArray(response.guestDiets) ? response.guestDiets.map(diet => clean_(diet, 200)) : [];
     const diet = clean_(response.diet, 120);
     const note = clean_(response.note, 1000);
     const validGuests = guests >= 1 && guests <= 4;
+    const validGuestDiets = attending === 'yes' ? guestDiets.length === guests : guestDiets.length === 0;
 
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        !['yes', 'no'].includes(attending) || !Number.isInteger(guests) || !validGuests) {
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !['day', 'evening'].includes(guestType) ||
+      guestNames.length !== guests || guestNames.some(guestName => !guestName) ||
+      !['yes', 'no'].includes(attending) || !Number.isInteger(guests) || !validGuests || !validGuestDiets) {
       return json_(false);
     }
 
@@ -27,7 +32,10 @@ function doPost(e) {
       attending === 'yes' ? 'Accepted' : 'Declined',
       guests,
       safeCell_(diet),
-      safeCell_(note)
+      safeCell_(note),
+      guestType,
+      JSON.stringify(guestNames.map(safeCell_)),
+      JSON.stringify(guestDiets.map(safeCell_))
     ]);
     return json_(true);
   } catch (error) {
@@ -49,7 +57,7 @@ function doGet(e) {
       const nonce = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
       CacheService.getScriptCache().put('rsvp-admin-' + nonce, '1', 120);
       result = { ok: true, nonce: nonce };
-    } else if ((params.action === 'responses' || params.action === 'setTotal') && adminPassword && params.nonce && params.proof) {
+    } else if (['responses', 'setTotal', 'setTotals', 'removeResponse', 'clearResponses'].includes(params.action) && adminPassword && params.nonce && params.proof) {
       const cache = CacheService.getScriptCache();
       const challengeKey = 'rsvp-admin-' + params.nonce;
       if (cache.get(challengeKey)) {
@@ -62,21 +70,48 @@ function doGet(e) {
               PropertiesService.getScriptProperties().setProperty('TOTAL_INVITED', String(total));
               result = { ok: true, totalInvited: total };
             }
+          } else if (params.action === 'setTotals') {
+            const day = Number(params.day), evening = Number(params.evening);
+            if (Number.isInteger(day) && day >= 0 && day <= 100000 &&
+                Number.isInteger(evening) && evening >= 0 && evening <= 100000 && day + evening > 0) {
+              const properties = PropertiesService.getScriptProperties();
+              properties.setProperties({ TOTAL_INVITED_DAY: String(day), TOTAL_INVITED_EVENING: String(evening) });
+              properties.deleteProperty('TOTAL_INVITED');
+              result = { ok: true, totalInvitedDay: day, totalInvitedEvening: evening };
+            }
+          } else if (params.action === 'removeResponse') {
+            const sheet = getSheet_();
+            const rowNumber = Number(params.rowNumber);
+            if (Number.isInteger(rowNumber) && rowNumber >= 2 && rowNumber <= sheet.getLastRow()) {
+              sheet.deleteRow(rowNumber);
+              result = { ok: true };
+            }
+          } else if (params.action === 'clearResponses') {
+            const sheet = getSheet_();
+            const lastRow = sheet.getLastRow();
+            if (lastRow > 1) sheet.deleteRows(2, lastRow - 1);
+            result = { ok: true };
           } else {
             const sheet = getSheet_();
             const lastRow = sheet.getLastRow();
             const values = lastRow > 1 ? sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues() : [];
             result = {
               ok: true,
-              totalInvited: Number(PropertiesService.getScriptProperties().getProperty('TOTAL_INVITED')) || 0,
-              rows: values.map(row => ({
+              totalInvitedDay: Number(PropertiesService.getScriptProperties().getProperty('TOTAL_INVITED_DAY')) || 0,
+              totalInvitedEvening: Number(PropertiesService.getScriptProperties().getProperty('TOTAL_INVITED_EVENING')) || 0,
+              totalInvitedLegacy: Number(PropertiesService.getScriptProperties().getProperty('TOTAL_INVITED')) || 0,
+              rows: values.map((row, index) => ({
+                rowNumber: index + 2,
                 at: row[0] instanceof Date ? row[0].toISOString() : String(row[0]),
                 name: String(row[1]),
                 email: String(row[2]),
                 attending: row[3] === 'Accepted' ? 'yes' : 'no',
                 guests: Number(row[4]) || 0,
                 diet: String(row[5]),
-                note: String(row[6])
+                note: String(row[6]),
+                guestType: String(row[7] || ''),
+                guestNames: parseGuestNames_(row[8], row[1]),
+                guestDiets: parseGuestDiets_(row[9])
               }))
             };
           }
@@ -96,7 +131,17 @@ function getSheet_() {
   let sheet = spreadsheet.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = spreadsheet.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+  else sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   return sheet;
+}
+
+function parseGuestNames_(value, fallbackName) {
+  try {
+    const names = JSON.parse(String(value || '[]'));
+    return Array.isArray(names) ? names.map(String) : [String(fallbackName || '')];
+  } catch (error) {
+    return fallbackName ? [String(fallbackName)] : [];
+  }
 }
 
 function clean_(value, maxLength) {
@@ -125,4 +170,13 @@ function constantTimeEquals_(expected, actual) {
 function json_(ok) {
   return ContentService.createTextOutput(JSON.stringify({ ok: ok }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function parseGuestDiets_(value) {
+  try {
+    const diets = JSON.parse(String(value || '[]'));
+    return Array.isArray(diets) ? diets.map(String) : [];
+  } catch (error) {
+    return [];
+  }
 }

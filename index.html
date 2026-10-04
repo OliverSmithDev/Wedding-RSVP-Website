@@ -56,17 +56,38 @@ input[type=text],input[type=email],input[type=password],select,textarea{width:10
 .pieChart{position:relative;flex:0 0 132px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--teal) 0 var(--yes-share,0%),var(--accent) var(--yes-share,0%) 100%)}
 .pieChart:after{position:absolute;inset:27%;content:"";border-radius:50%;background:var(--bg)}
 .pieChart.empty{background:conic-gradient(var(--line) 0 100%)}
+.pieChart.byType{background:conic-gradient(var(--teal) 0 var(--day-share,0%),var(--gold) var(--day-share,0%) 100%)}
 .chartLegend{display:grid;gap:10px;padding:0;margin:0;list-style:none;color:var(--soft)}
 .chartLegend li{display:grid;grid-template-columns:12px auto;align-items:center;gap:8px}
 .chartLegend b{color:var(--ink);font-weight:500}
 .legendDot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
 .legendDot.no{background:var(--accent)}
+.legendDot.evening{background:var(--gold)}
 .totalInput{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .totalInput input{width:150px}
 .totalInput .btn{margin:0;padding:10px 18px}
 .progressTrack{height:12px;margin-top:20px;border-radius:99px;background:var(--line);overflow:hidden}
 .progressFill{height:100%;width:0;background:var(--teal);transition:width .25s ease}
 .chartStatus{min-height:1.5em;color:var(--soft);font-size:15px}
+.responseActions{display:flex;justify-content:flex-end;margin:0 0 14px}
+.dangerButton{margin:0;padding:10px 18px;background:#A83F46;color:#fff}
+.removeResponse{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--accent);font:500 14px Jost,sans-serif;cursor:pointer}
+.removeResponse:hover{background:var(--sage)}
+.responseDetails summary{color:var(--teal);font-weight:500;cursor:pointer}
+.responseDetails[open] summary{margin-bottom:8px}
+.responseDetails dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0;min-width:220px}
+.responseDetails dt{font-weight:500;color:var(--ink)}
+.responseDetails dd{margin:0;color:var(--soft);overflow-wrap:anywhere}
+.rsvpChoices{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.rsvpChoices .btn{flex:1;text-align:center;margin:0;min-width:180px}
+.guestNames{display:grid;gap:10px;margin-top:18px}
+.guestNameField label{display:block;margin-bottom:6px;font-weight:500}
+.guestDietField{margin-top:8px}
+.guestDetailsList{margin:0;padding-left:20px}
+.guestTypeTag{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--sage);color:var(--ink);font-size:14px}
+.rateLine{margin:14px 0}
+.rateLine label{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.rateLine input{width:130px}
 table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
 th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .bar{display:flex;gap:10px;align-items:center;margin:8px 0}.bar i{display:block;height:10px;background:var(--teal);border-radius:5px}
@@ -113,12 +134,18 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
   </section>
 
   <section id="rsvp">
-    <h2>Will you join us?</h2>
+    <h2 id="rsvpTitle">Will you join us?</h2>
+    <p id="inviteType" style="color:var(--soft)">Choose the RSVP that matches your invitation.</p>
+    <div id="rsvpChoices" class="rsvpChoices">
+      <a class="btn" href="?guest=day#rsvp">Day guest RSVP</a>
+      <a class="btn" href="?guest=evening#rsvp">Evening guest RSVP</a>
+    </div>
     <div class="card">
       <div id="formWrap">
-        <form id="f" novalidate>
-          <label class="f" for="name">Full name</label>
-          <input type="text" id="name" autocomplete="name">
+        <form id="f" class="hide" novalidate>
+          <label class="f" for="n" style="margin-top:0">Party size (including you)</label>
+          <select id="n" required><option value="" selected disabled>Choose party size</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+          <div id="guestNameFields" class="guestNames hide"></div>
           <label class="f" for="email">Email</label>
           <input type="email" id="email" autocomplete="email">
 
@@ -126,15 +153,6 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
           <div class="seg" role="radiogroup" aria-labelledby="al">
             <label><input type="radio" name="a" value="yes"> Joyfully accepts</label>
             <label><input type="radio" name="a" value="no"> Regretfully declines</label>
-          </div>
-
-          <label class="f" for="n">Party size (including you)</label>
-          <select id="n"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-          <div id="yesOnly" class="hide">
-            <select id="n"><option>1</option><option>2</option><option>3</option><option>4</option></select>
-            <label class="f" for="diet">Dietary needs</label>
-            <select id="diet"><option>None</option><option>Vegetarian</option><option>Vegan</option><option>Gluten-free</option><option>Dairy-free</option><option>Nut allergy</option><option>Shellfish allergy</option><option>Halal</option><option>Kosher</option><option>Other</option></select>
-            <input type="text" id="dietOther" class="hide" placeholder="Tell us what we should know" aria-label="Other dietary needs" style="margin-top:10px">
           </div>
 
           <label class="f" for="note">A note for the couple (optional)</label>
@@ -162,7 +180,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
     <a class="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Marleybrook+House%2C+Stourmouth+Road%2C+Canterbury%2C+Kent+CT3+1HP" target="_blank" rel="noopener">Open directions in Google Maps</a>
   </section>
 
-  <footer>Emily &amp; Louis · 08.12.27<br><a id="adminLink" href="#admin" style="color:var(--accent)">Admin</a></footer>
+  <footer>Emily &amp; Louis · 08.12.27<br><a id="adminLink" href="#admin" style="color:var(--accent)">Admin</a> · <a href="?guest=day#rsvp" style="color:var(--accent)">Day RSVP</a> · <a href="?guest=evening#rsvp" style="color:var(--accent)">Evening RSVP</a></footer>
 </main>
 <main class="wrap hide" id="admin" style="max-width:760px">
   <header style="padding:36px 0 8px"><a href="#" style="color:var(--accent)">Back to invitation</a>
@@ -175,7 +193,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
   </form>
   <div id="dash" class="hide">
   <div class="stats" id="stats"></div>
-  <button class="btn" id="lock" style="margin:18px 0 0;padding:10px 24px">Lock dashboard</button>
+  <div class="responseActions" style="justify-content:flex-start;gap:10px;margin-top:18px"><button class="btn" id="refreshResponses" type="button" style="margin:0;padding:10px 20px">Refresh responses</button><button class="btn" id="lock" style="margin:0;padding:10px 24px">Lock dashboard</button></div>
   <div class="chartGrid">
     <section class="chartPanel">
       <h2>Guest replies</h2>
@@ -185,30 +203,50 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
       </div>
     </section>
     <section class="chartPanel">
-      <h2>Response rate</h2>
-      <label class="f" for="totalInvited" style="margin-top:0">Total guests invited</label>
-      <div class="totalInput"><input id="totalInvited" type="number" min="1" max="100000" step="1" inputmode="numeric"><button class="btn" id="saveTotal" type="button">Save total</button></div>
-      <div class="progressTrack" id="progressTrack" role="progressbar" aria-label="Guest response rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progressFill" id="progressFill"></div></div>
-      <p class="chartStatus" id="rateText">Enter the total guests invited to calculate the response rate.</p>
+      <h2>Guests by invitation</h2>
+      <div class="chartDisplay">
+        <div class="pieChart empty byType" id="typePie" role="img" aria-label="No guest replies yet"></div>
+        <ul class="chartLegend"><li><span class="legendDot"></span><span>Day: <b id="dayPeople">0</b></span></li><li><span class="legendDot evening"></span><span>Evening: <b id="eveningPeople">0</b></span></li></ul>
+      </div>
+    </section>
+    <section class="chartPanel">
+      <h2>Responses by invitation</h2>
+      <div class="rateLine"><label for="totalInvitedDay">Day guests invited <input id="totalInvitedDay" type="number" min="0" max="100000" step="1" inputmode="numeric"></label><div class="progressTrack" role="progressbar" aria-label="Day guest response rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progressFill" id="dayProgressFill"></div></div><p class="chartStatus" id="dayRateText"></p></div>
+      <div class="rateLine"><label for="totalInvitedEvening">Evening guests invited <input id="totalInvitedEvening" type="number" min="0" max="100000" step="1" inputmode="numeric"></label><div class="progressTrack" role="progressbar" aria-label="Evening guest response rate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progressFill" id="eveningProgressFill"></div></div><p class="chartStatus" id="eveningRateText"></p></div>
+      <button class="btn" id="saveTotal" type="button">Save invitation totals</button>
       <p class="chartStatus" id="totalStatus" role="status"></p>
     </section>
   </div>
   <section><h2>Dietary needs</h2><div id="meals"></div></section>
   <section><h2>Responses</h2>
-    <button class="btn" id="csv" style="margin:0 0 14px;padding:10px 24px">Download CSV</button>
-    <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>Name</th><th>Reply</th><th>Party size</th><th>Dietary</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+    <div class="responseActions"><button class="btn" id="csv" style="padding:10px 24px">Download CSV</button></div>
+    <div style="overflow-x:auto"><table id="tbl"><thead><tr><th>Invitation</th><th>Contact</th><th>Reply</th><th>Party size</th><th>Details</th><th>Action</th></tr></thead><tbody></tbody></table></div>
     <p id="empty" style="color:var(--soft)">No replies yet. They will appear here as guests respond.</p>
+    <p class="chartStatus" id="legacyResponseWarning" role="status"></p>
+    <p class="chartStatus" id="responseStatus" role="status"></p>
+    <div class="responseActions"><button class="btn dangerButton" id="clearResponses" type="button">Clear all responses</button></div>
   </section>
   </div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbydUPYTyeIQbz8UHtqCzQsNZWvgFoWY3bH0RcCFAeDgtfgTEKaS3Nvxj930EmX1DwFgpw/exec';
-let rows=[],unlocked=false,totalInvited=0,adminPassword='';
-$('diet').addEventListener('change',()=>$('dietOther').classList.toggle('hide',$('diet').value!=='Other'));
-document.querySelectorAll('input[name=a]').forEach(r=>r.addEventListener('change',()=>$('yesOnly').classList.toggle('hide',document.querySelector('input[name=a]:checked').value!=='yes')));
-function route(){const adminView=location.hash==='#admin';if(!adminView){unlocked=false;rows=[];totalInvited=0;adminPassword=''}$('admin').classList.toggle('hide',!adminView);$('guest').classList.toggle('hide',adminView);$('gate').classList.toggle('hide',unlocked);$('dash').classList.toggle('hide',!unlocked)}
+const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbwAQGRmgq4l2oQHcKPQJiPKhY3GrMnYfMbHAliq-F7KVct4tLWw3W7A5psFFrupn3JvxQ/exec';
+const requestedGuestType=new URLSearchParams(location.search).get('guest');
+const guestType=['day','evening'].includes(requestedGuestType)?requestedGuestType:'';
+let rows=[],unlocked=false,totalInvitedDay=0,totalInvitedEvening=0,adminPassword='',adminRefreshTimer=null,refreshInProgress=false;
+$('rsvpChoices').classList.toggle('hide',!!guestType);
+$('f').classList.toggle('hide',!guestType);
+$('rsvpTitle').textContent=guestType?`${guestType==='day'?'Day':'Evening'} guest RSVP`:'Will you join us?';
+$('inviteType').textContent=guestType?`This RSVP is for ${guestType} guests.`:'Choose the RSVP that matches your invitation.';
+function toggleGuestDietFields(){const accepted=document.querySelector('input[name=a]:checked')?.value==='yes';document.querySelectorAll('.guestDietField').forEach(field=>field.classList.toggle('hide',!accepted))}
+document.querySelectorAll('input[name=a]').forEach(r=>r.addEventListener('change',toggleGuestDietFields));
+const dietOptions=['None','Vegetarian','Vegan','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy','Halal','Kosher','Other'];
+function renderGuestNameFields(){const count=Number($('n').value),container=$('guestNameFields');container.innerHTML='';if(!count){container.classList.add('hide');return}container.classList.remove('hide');container.innerHTML=Array.from({length:count},(_,index)=>`<div class="guestNameField"><label for="guestName${index}">Guest ${index+1} full name</label><input type="text" id="guestName${index}" name="guestName" autocomplete="name" required><div class="guestDietField hide"><label for="guestDiet${index}">Guest ${index+1} dietary needs</label><select id="guestDiet${index}" name="guestDiet">${dietOptions.map(option=>`<option value="${option}">${option}</option>`).join('')}</select><input type="text" id="guestDietOther${index}" data-diet-other class="hide" placeholder="Tell us what we should know" aria-label="Guest ${index+1} other dietary needs" style="margin-top:10px"></div></div>`).join('');toggleGuestDietFields()}
+$('n').addEventListener('change',renderGuestNameFields);
+ $('guestNameFields').addEventListener('change',event=>{if(event.target.matches('[name=guestDiet]'))event.target.parentElement.querySelector('[data-diet-other]').classList.toggle('hide',event.target.value!=='Other')});
+renderGuestNameFields();
+function route(){const adminView=location.hash==='#admin';if(!adminView){clearInterval(adminRefreshTimer);adminRefreshTimer=null;unlocked=false;rows=[];totalInvitedDay=0;totalInvitedEvening=0;adminPassword=''}$('admin').classList.toggle('hide',!adminView);$('guest').classList.toggle('hide',adminView);$('gate').classList.toggle('hide',unlocked);$('dash').classList.toggle('hide',!unlocked)}
 function requestJsonp(params){return new Promise((resolve,reject)=>{
  const callback='rsvpAdmin_'+Date.now()+'_'+Math.random().toString(36).slice(2),script=document.createElement('script');
  const finish=(handler,value)=>{clearTimeout(timer);delete window[callback];script.remove();handler(value)};
@@ -225,29 +263,61 @@ async function adminRequest(password,action,extra={}){
  return requestJsonp({action,...extra,nonce:challenge.nonce,proof})
 }
 function loadAdminRows(password){return adminRequest(password,'responses')}
+function applyAdminData(result){
+ rows=result.rows.sort((a,b)=>b.at.localeCompare(a.at));
+ totalInvitedDay=result.totalInvitedDay||0;totalInvitedEvening=result.totalInvitedEvening||0;
+ $('totalInvitedDay').value=totalInvitedDay||'';$('totalInvitedEvening').value=totalInvitedEvening||'';
+ $('totalStatus').textContent=result.totalInvitedLegacy?`Previous combined total: ${result.totalInvitedLegacy}. Split it between Day and Evening and save.`:'';
+ render()
+}
+async function refreshAdminData(){
+ if(refreshInProgress)return;
+ refreshInProgress=true;
+ try{
+ const result=await loadAdminRows(adminPassword);
+ if(!result.ok)throw new Error('Could not refresh responses');
+ applyAdminData(result)
+ }finally{refreshInProgress=false}
+}
+function startAdminAutoRefresh(){
+ clearInterval(adminRefreshTimer);
+ adminRefreshTimer=setInterval(()=>{if(unlocked&&location.hash==='#admin'&&!document.hidden)refreshAdminData().catch(()=>{$('responseStatus').textContent='Automatic refresh failed. Use Refresh responses to retry.'})},30000)
+}
 $('unlock').addEventListener('click',async()=>{
  const password=$('pw').value,button=$('unlock');
  if(!RSVP_ENDPOINT.startsWith('https://script.google.com/macros/s/')){$('pwErr').textContent='Admin access is not configured yet.';return}
  if(!password){$('pwErr').textContent='Enter the admin passphrase.';return}
  button.disabled=true;button.textContent='Checking...';$('pwErr').textContent='';
  try{const result=await loadAdminRows(password);if(!result.ok){$('pwErr').textContent='That passphrase is incorrect or admin access is not configured.';return}
-  rows=result.rows.sort((a,b)=>b.at.localeCompare(a.at));totalInvited=result.totalInvited||0;adminPassword=password;$('totalInvited').value=totalInvited||'';unlocked=true;$('pw').value='';render();route()}
+  adminPassword=password;applyAdminData(result);unlocked=true;$('pw').value='';route();startAdminAutoRefresh()}
  catch(e){$('pwErr').textContent='Could not load responses. Check the connection and deployment URL.'}
  finally{button.disabled=false;button.textContent='Unlock'}
 });
 $('pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
 addEventListener('hashchange',route);
+addEventListener('focus',()=>{if(unlocked&&location.hash==='#admin')refreshAdminData().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&unlocked&&location.hash==='#admin')refreshAdminData().catch(()=>{})});
+ $('refreshResponses').addEventListener('click',async()=>{
+ const button=$('refreshResponses');button.disabled=true;button.textContent='Refreshing...';$('responseStatus').textContent='';
+ try{await refreshAdminData();$('responseStatus').textContent='Responses refreshed.'}
+ catch(e){$('responseStatus').textContent='Could not refresh responses. Check the connection and try again.'}
+ finally{button.disabled=false;button.textContent='Refresh responses'}
+});
 function showThanks(d){const f=esc(d.name.split(' ')[0]);
  $('thanks').innerHTML=d.attending==='yes'?`<h3>See you there, ${f}!</h3><p>We saved ${d.guests} ${d.guests==1?'seat':'seats'} for you.</p>`:`<h3>We'll miss you, ${f}.</h3><p>Thank you for letting us know.</p>`;
  $('formWrap').classList.add('hide');$('thanks').classList.remove('hide')}
  $('f').addEventListener('submit',async e=>{
  e.preventDefault();$('err').textContent='';
- const a=document.querySelector('input[name=a]:checked'),name=$('name').value.trim(),email=$('email').value.trim();
- if(!name){$('err').textContent='Enter your name so we know who replied.';return}
+ const a=document.querySelector('input[name=a]:checked'),partySize=Number($('n').value),guestNames=[...document.querySelectorAll('[name=guestName]')].map(input=>input.value.trim()),email=$('email').value.trim();
+ if(!guestType){$('err').textContent='Use your Day or Evening guest RSVP link to reply.';return}
+ if(!partySize){$('err').textContent='Choose your party size first.';return}
+ if(guestNames.length!==partySize||guestNames.some(name=>!name)){$('err').textContent='Enter the full name of every guest in your party.';return}
  if(!/^\S+@\S+\.\S+$/.test(email)){$('err').textContent='Enter a valid email address.';return}
  if(!a){$('err').textContent='Choose whether you can attend.';return}
  const yes=a.value==='yes';
- const d={name,email,attending:a.value,guests:+$('n').value,diet:yes?($('diet').value==='Other'?($('dietOther').value.trim()||'Other'):$('diet').value):'',note:$('note').value.trim(),website:$('company').value};
+ const guestDiets=yes?[...document.querySelectorAll('[name=guestDiet]')].map(select=>select.value==='Other'?`Other: ${select.parentElement.querySelector('[data-diet-other]').value.trim()||'Not specified'}`:select.value):[];
+ const diet=guestDiets.filter(value=>value&&value!=='None').join('; ');
+ const d={name:guestNames[0],guestNames,guestDiets,email,guestType,attending:a.value,guests:partySize,diet,note:$('note').value.trim(),website:$('company').value};
  if(!RSVP_ENDPOINT.startsWith('https://script.google.com/macros/s/')){$('err').textContent='RSVP submissions are not set up yet. Please contact Emily and Louis.';return}
  $('send').disabled=true;$('send').textContent='Sending...';
  try{await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});showThanks(d)}
@@ -256,35 +326,68 @@ function showThanks(d){const f=esc(d.name.split(' ')[0]);
 });
 function render(){
  const yes=rows.filter(r=>r.attending==='yes'),no=rows.filter(r=>r.attending==='no');
- const heads=yes.reduce((t,r)=>t+r.guests,0);
- const noGuests=no.reduce((t,r)=>t+r.guests,0);
- $('stats').innerHTML=[['Forms received',rows.length],['Guests accepting',heads],['Guests declining',noGuests],['Accepted replies',yes.length],['Declined replies',no.length]].map(([l,v])=>`<div class="stat"><b>${v}</b>${l}</div>`).join('');
- const totalReplies=heads+noGuests,yesShare=totalReplies?heads/totalReplies*100:0,pie=$('replyPie');
- $('yesPeople').textContent=heads;$('noPeople').textContent=noGuests;
- pie.style.setProperty('--yes-share',`${yesShare}%`);pie.classList.toggle('empty',totalReplies===0);
- pie.setAttribute('aria-label',`${heads} guests accepting and ${noGuests} guests declining`);
- const responseRate=totalInvited?Math.min(100,totalReplies/totalInvited*100):0;
- $('progressFill').style.width=`${responseRate}%`;
- $('progressTrack').setAttribute('aria-valuenow',String(Math.round(responseRate)));
- $('rateText').textContent=totalInvited?`${totalReplies} of ${totalInvited} invited guests have replied (${Math.round(responseRate)}%).`:'Enter the total guests invited to calculate the response rate.';
- const m={};yes.forEach(r=>{if(r.diet&&r.diet!=='None'){const k=['Vegetarian','Vegan','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy','Halal','Kosher'].includes(r.diet)?r.diet:'Other';m[k]=(m[k]||0)+1}});
+ const dayRows=rows.filter(r=>r.guestType==='day'),eveningRows=rows.filter(r=>r.guestType==='evening');
+ const unassignedRows=rows.filter(r=>!['day','evening'].includes(r.guestType));
+ const acceptedGuests=yes.reduce((total,row)=>total+row.guests,0),declinedGuests=no.reduce((total,row)=>total+row.guests,0);
+ const dayPeople=dayRows.reduce((total,row)=>total+row.guests,0),eveningPeople=eveningRows.reduce((total,row)=>total+row.guests,0);
+ $('stats').innerHTML=[['Forms received',rows.length],['Day forms',dayRows.length],['Evening forms',eveningRows.length],['Unassigned forms',unassignedRows.length],['Day guests replied',dayPeople],['Evening guests replied',eveningPeople]].map(([label,value])=>`<div class="stat"><b>${value}</b>${label}</div>`).join('');
+ $('legacyResponseWarning').textContent=unassignedRows.length?`${unassignedRows.length} response(s) are missing a Day/Evening tag. Deploy the latest Apps Script to categorize new replies; older replies need their invitation type filled in the Sheet.`:'';
+ const replyCount=acceptedGuests+declinedGuests,acceptedShare=replyCount?acceptedGuests/replyCount*100:0,replyPie=$('replyPie');
+ $('yesPeople').textContent=acceptedGuests;$('noPeople').textContent=declinedGuests;
+ replyPie.style.setProperty('--yes-share',`${acceptedShare}%`);replyPie.classList.toggle('empty',replyCount===0);
+ replyPie.setAttribute('aria-label',`${acceptedGuests} guests accepting and ${declinedGuests} guests declining`);
+ const typedPeople=dayPeople+eveningPeople,dayShare=typedPeople?dayPeople/typedPeople*100:0,typePie=$('typePie');
+ $('dayPeople').textContent=dayPeople;$('eveningPeople').textContent=eveningPeople;
+ typePie.style.setProperty('--day-share',`${dayShare}%`);typePie.classList.toggle('empty',typedPeople===0);
+ typePie.setAttribute('aria-label',`${dayPeople} day guests and ${eveningPeople} evening guests replied`);
+ const dayRate=totalInvitedDay?Math.min(100,dayPeople/totalInvitedDay*100):0;
+ const eveningRate=totalInvitedEvening?Math.min(100,eveningPeople/totalInvitedEvening*100):0;
+ $('dayProgressFill').style.width=`${dayRate}%`;$('dayProgressFill').parentElement.setAttribute('aria-valuenow',String(Math.round(dayRate)));
+ $('eveningProgressFill').style.width=`${eveningRate}%`;$('eveningProgressFill').parentElement.setAttribute('aria-valuenow',String(Math.round(eveningRate)));
+ $('dayRateText').textContent=totalInvitedDay?`${dayPeople} of ${totalInvitedDay} day guests replied (${Math.round(dayRate)}%).`:'Enter the number invited to calculate the day response rate.';
+ $('eveningRateText').textContent=totalInvitedEvening?`${eveningPeople} of ${totalInvitedEvening} evening guests replied (${Math.round(eveningRate)}%).`:'Enter the number invited to calculate the evening response rate.';
+ const m={};yes.forEach(r=>{const guestDiets=Array.isArray(r.guestDiets)&&r.guestDiets.length?r.guestDiets:(r.diet?[r.diet]:[]);guestDiets.forEach(value=>{if(value&&value!=='None'){const k=['Vegetarian','Vegan','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy','Halal','Kosher'].includes(value)?value:'Other';m[k]=(m[k]||0)+1}})});
  const mx=Math.max(1,...Object.values(m));
  $('meals').innerHTML=Object.entries(m).map(([k,v])=>`<div class="bar"><span style="min-width:44px">${v}</span><i style="width:${v/mx*55}%"></i><span>${esc(k)}</span></div>`).join('')||'<p style="color:var(--soft)">No dietary needs reported yet.</p>';
  $('empty').classList.toggle('hide',rows.length>0);
- $('tbl').querySelector('tbody').innerHTML=rows.map(r=>`<tr><td>${esc(r.name)}<br><small style="color:var(--soft)">${esc(r.email)}</small></td><td>${r.attending==='yes'?'Accepted':'Declined'}</td><td>${r.guests}</td><td>${esc(r.diet)}</td><td>${esc(r.note)}</td></tr>`).join('')}
-$('lock').addEventListener('click',()=>{unlocked=false;rows=[];adminPassword='';$('pw').value='';route()});
+ const openDetails=new Set([...document.querySelectorAll('#tbl details[open]')].map(details=>details.dataset.detailsRow));
+ $('tbl').querySelector('tbody').innerHTML=rows.map(r=>{const invitation=r.guestType==='day'?'Day':r.guestType==='evening'?'Evening':'Unassigned';const names=Array.isArray(r.guestNames)&&r.guestNames.length?r.guestNames:[r.name];const guestDiets=Array.isArray(r.guestDiets)?r.guestDiets:[];const guestDetails=names.map((name,index)=>`<li>${esc(name)}${guestDiets[index]&&guestDiets[index]!=='None'?` <span style="color:var(--soft)">· ${esc(guestDiets[index])}</span>`:''}</li>`).join('');const legacyDiet=!guestDiets.length&&r.diet?`<dt>Previous dietary response</dt><dd>${esc(r.diet)}</dd>`:'';const detailsOpen=openDetails.has(String(r.rowNumber))?' open':'';return `<tr><td><span class="guestTypeTag">${invitation}</span></td><td>${esc(r.name)}<br><small style="color:var(--soft)">${esc(r.email)}</small></td><td>${r.attending==='yes'?'Accepted':'Declined'}</td><td>${r.guests}</td><td><details class="responseDetails" data-details-row="${r.rowNumber}"${detailsOpen}><summary>View details</summary><dl><dt>Guests &amp; dietary</dt><dd><ul class="guestDetailsList">${guestDetails}</ul></dd>${legacyDiet}<dt>Note</dt><dd>${esc(r.note)||'None'}</dd></dl></details></td><td><button class="removeResponse" type="button" data-remove-row="${r.rowNumber}">Remove</button></td></tr>`}).join('');
+ $('clearResponses').disabled=rows.length===0}
+$('lock').addEventListener('click',()=>{clearInterval(adminRefreshTimer);adminRefreshTimer=null;unlocked=false;rows=[];adminPassword='';$('pw').value='';route()});
+$('tbl').addEventListener('click',async event=>{
+ const button=event.target.closest('[data-remove-row]');
+ if(!button)return;
+ const rowNumber=Number(button.dataset.removeRow),response=rows.find(row=>row.rowNumber===rowNumber);
+ if(!response||!confirm(`Remove ${response.name}'s response?`))return;
+ button.disabled=true;$('responseStatus').textContent='Removing response...';
+ try{
+  const result=await adminRequest(adminPassword,'removeResponse',{rowNumber});
+  if(!result.ok)throw new Error('Delete failed');
+  await refreshAdminData();$('responseStatus').textContent='Response removed.'
+ }catch(e){button.disabled=false;$('responseStatus').textContent='Could not remove the response. Check the connection and try again.'}
+});
+$('clearResponses').addEventListener('click',async()=>{
+ if(!rows.length||!confirm(`Clear all ${rows.length} responses? This cannot be undone.`))return;
+ const button=$('clearResponses');button.disabled=true;button.textContent='Clearing...';$('responseStatus').textContent='';
+ try{
+  const result=await adminRequest(adminPassword,'clearResponses');
+  if(!result.ok)throw new Error('Clear failed');
+  await refreshAdminData();$('responseStatus').textContent='All responses cleared.'
+ }catch(e){$('responseStatus').textContent='Could not clear responses. Check the connection and try again.'}
+ finally{button.disabled=rows.length===0;button.textContent='Clear all responses'}
+});
 $('saveTotal').addEventListener('click',async()=>{
- const total=Number($('totalInvited').value),button=$('saveTotal');
+ const day=Number($('totalInvitedDay').value),evening=Number($('totalInvitedEvening').value),button=$('saveTotal');
  $('totalStatus').textContent='';
- if(!Number.isInteger(total)||total<1||total>100000){$('totalStatus').textContent='Enter a total between 1 and 100,000.';return}
+ if(!Number.isInteger(day)||day<0||day>100000||!Number.isInteger(evening)||evening<0||evening>100000||day+evening<1){$('totalStatus').textContent='Enter valid Day and Evening totals with at least one guest.';return}
  button.disabled=true;button.textContent='Saving...';
- try{const result=await adminRequest(adminPassword,'setTotal',{total});if(!result.ok)throw new Error('Could not save total');totalInvited=result.totalInvited;render();$('totalStatus').textContent='Total guests saved.'}
+ try{const result=await adminRequest(adminPassword,'setTotals',{day,evening});if(!result.ok)throw new Error('Could not save totals');totalInvitedDay=result.totalInvitedDay;totalInvitedEvening=result.totalInvitedEvening;render();$('totalStatus').textContent='Day and Evening invitation totals saved.'}
  catch(e){$('totalStatus').textContent='Could not save the total. Check the connection and try again.'}
  finally{button.disabled=false;button.textContent='Save total'}
 });
 $('csv').addEventListener('click',()=>{
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv=['Name,Email,Reply,Party size,Dietary,Note'].concat(rows.map(r=>[r.name,r.email,r.attending,r.guests,r.diet,r.note].map(q).join(','))).join('\n');
+ const csv=['Invitation,Contact,Email,Reply,Party size,Guest names,Guest dietary needs,Note'].concat(rows.map(r=>[r.guestType,r.name,r.email,r.attending,r.guests,(r.guestNames||[]).join('; '),(r.guestDiets||[]).join('; '),r.note].map(q).join(','))).join('\n');
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  link.href=url;link.download='rsvp-responses.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 });
