@@ -7,13 +7,13 @@ Guest replies are sent to a Google Sheet through `google-apps-script.gs`. Guests
 
 1. Create a Google Sheet and open **Extensions > Apps Script**.
 2. Replace the script editor contents with `google-apps-script.gs` and save.
-3. In Apps Script, open **Project Settings > Script Properties** and add `ADMIN_PASSWORD` with a long, unique passphrase.
+3. In Apps Script, open **Project Settings > Script Properties** and add `ADMIN_PASSWORD` with a long, unique passphrase and `SPREADSHEET_ID` with the ID from your Sheet URL (`/spreadsheets/d/ID/edit`).
 4. Choose **Deploy > New deployment > Web app**. Set **Execute as** to yourself and **Who has access** to **Anyone**, then deploy and approve the requested permissions.
 5. Copy the deployed web app URL ending in `/exec` into `RSVP_ENDPOINT` in `index.html`.
 
 The main invitation offers both RSVP types. For separate QR codes, use the published site URL with `?guest=day#rsvp` for Day guests and `?guest=evening#rsvp` for Evening guests. Both URLs use the same form, but each submission is tagged with its invitation type.
 
-The form asks for each party member's full name. The party-size selector controls how many required name fields appear; this applies to accepted and declined replies. When a party accepts, each guest gets an individual dietary-needs selector directly below their name.
+The form asks for each party member's full name and does not request email addresses. The party-size selector controls how many required name fields appear; this applies to accepted and declined replies. When a party accepts, each guest gets expandable dietary-needs and allergy menus below their name. Each menu allows multiple choices; selecting `None` clears the other choices, and `Other` requires details. Email addresses already saved on older responses remain visible in the admin portal.
 
 The response sheet is private to its owner. The public web app accepts anonymous RSVP submissions; its admin read endpoint requires the `ADMIN_PASSWORD` property. Use a unique admin passphrase and do not share the spreadsheet itself. To change the Apps Script after deployment, update the existing deployment to a new version.
 

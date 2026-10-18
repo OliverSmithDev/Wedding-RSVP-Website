@@ -7,21 +7,23 @@
 <title>Emily &amp; Louis – RSVP</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--bg:#FFF9EF;--ink:#293E32;--soft:#64766A;--accent:#C65C5A;--sage:#E2EEDC;--card:#FFFFFF;--line:#DCE2D5;--gold:#F0BF4F;--teal:#32836F;--lilac:#8D7BA5;
+:root{color-scheme:only light;--bg:#FFF9EF;--ink:#293E32;--soft:#64766A;--accent:#145C43;--sage:#E2EEDC;--card:#FFFFFF;--line:#DCE2D5;--gold:#F0BF4F;--teal:#32836F;--lilac:#8D7BA5;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#26392E;--ink:#F6F0DD;--soft:#C7D1BE;--accent:#F08A70;--sage:#3B5742;--card:#304638;--line:#536750;--gold:#F0C767;--teal:#82B9A9;--lilac:#B5B9CD}}
-:root[data-theme="dark"]{--bg:#26392E;--ink:#F6F0DD;--soft:#C7D1BE;--accent:#F08A70;--sage:#3B5742;--card:#304638;--line:#536750;--gold:#F0C767;--teal:#82B9A9;--lilac:#B5B9CD}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#26392E;--ink:#F6F0DD;--soft:#C7D1BE;--accent:#145C43;--sage:#3B5742;--card:#304638;--line:#536750;--gold:#F0C767;--teal:#82B9A9;--lilac:#B5B9CD}}
+:root[data-theme="dark"]{--bg:#26392E;--ink:#F6F0DD;--soft:#C7D1BE;--accent:#145C43;--sage:#3B5742;--card:#304638;--line:#536750;--gold:#F0C767;--teal:#82B9A9;--lilac:#B5B9CD}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;overflow-x:clip}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 Jost,system-ui,sans-serif}
 .wrap{max-width:560px;margin:0 auto;padding:0 22px}
-.hero{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding:64px 22px 54px;text-align:center;color:#fff;background:linear-gradient(180deg,rgba(28,54,40,.18),rgba(28,54,40,.38)),url("https://static.wixstatic.com/media/b19b35_271e06f79db0492688866ecad78d9b03~mv2.jpg/v1/fill/w_897,h_598,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/C_A_WED_36.jpg") center 48%/cover}
-.arch{width:min(420px,100%);margin:0 auto;padding:14px 12px 12px;background:transparent;border:0;border-radius:0}
-.arch p{margin:0;color:rgba(255,255,255,.96);text-shadow:0 1px 6px rgba(20,42,30,.75)}
+.hero{position:relative;isolation:isolate;overflow:hidden;width:100vw;margin-left:calc(50% - 50vw);padding:0 0 40px;text-align:center;color:var(--ink);background:var(--bg)}
+.heroPhoto{display:block;width:100%;height:auto}
+.heroContent{padding:22px 22px 0}
+.arch{width:min(420px,100%);margin:0 auto;padding:4px 12px 8px;background:transparent;border:0;border-radius:0}
+.arch p{margin:0;color:var(--soft)}
 h1{font:italic 400 clamp(54px,17vw,84px)/.95 "Cormorant Garamond",Georgia,serif;margin:14px 0;color:var(--ink)}
-.hero h1{color:#263E32;text-shadow:0 1px 8px rgba(255,255,255,.72)}
+.hero h1{color:#263E32}
 h1 span{display:block;font-style:normal;font-size:.45em;color:var(--accent);margin:2px 0}
-.hero>p{ text-shadow:0 1px 6px rgba(20,42,30,.8)}
+.heroContent>p{ text-shadow:none}
 .date{margin:26px 0 4px;font-size:19px;font-weight:400}
 .hero .btn{background:var(--gold);color:#294438}
 .btn{display:inline-block;margin-top:24px;padding:14px 34px;background:var(--accent);color:#fff;border:0;border-radius:999px;font:500 16px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s ease,filter .2s ease}
@@ -35,6 +37,21 @@ section:nth-of-type(even) h2{color:var(--accent)}
 .row:last-child{border:0}
 .row b{font-weight:500;min-width:96px;color:var(--accent)}
 .row div{color:var(--soft)}
+#goodToKnow .row b{flex:0 0 136px;min-width:0}
+.infoList{margin:0;padding-left:18px;color:var(--soft)}
+.infoList li+li{margin-top:5px}
+.infoList a{color:var(--teal);text-decoration:none}
+.infoList a:hover{text-decoration:underline}
+.faqList{display:grid}
+.faqItem{border-bottom:1px solid var(--line)}
+.faqItem:first-child{border-top:1px solid var(--line)}
+.faqItem summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;color:var(--ink);font-weight:500;cursor:pointer;list-style:none}
+.faqItem summary::-webkit-details-marker{display:none}
+.faqItem summary:after{content:"+";color:var(--teal);font-size:20px;line-height:1}
+.faqItem[open] summary:after{content:"−"}
+.faqItem p{margin:0 0 16px;color:var(--soft)}
+.timingGroups{display:grid;gap:28px}
+.timingGroup h3{font:500 26px/1.15 "Cormorant Garamond",Georgia,serif;color:var(--teal);margin:0 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 20px;box-shadow:0 8px 24px rgba(41,68,56,.06)}
 label.f{display:block;margin:18px 0 6px;font-weight:500}
 input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
@@ -70,7 +87,7 @@ input[type=text],input[type=email],input[type=password],select,textarea{width:10
 .progressFill{height:100%;width:0;background:var(--teal);transition:width .25s ease}
 .chartStatus{min-height:1.5em;color:var(--soft);font-size:15px}
 .responseActions{display:flex;justify-content:flex-end;margin:0 0 14px}
-.dangerButton{margin:0;padding:10px 18px;background:#A83F46;color:#fff}
+.dangerButton{margin:0;padding:10px 18px;background:var(--accent);color:#fff}
 .removeResponse{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--accent);font:500 14px Jost,sans-serif;cursor:pointer}
 .removeResponse:hover{background:var(--sage)}
 .responseDetails summary{color:var(--teal);font-weight:500;cursor:pointer}
@@ -81,8 +98,21 @@ input[type=text],input[type=email],input[type=password],select,textarea{width:10
 .rsvpChoices{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
 .rsvpChoices .btn{flex:1;text-align:center;margin:0;min-width:180px}
 .guestNames{display:grid;gap:10px;margin-top:18px}
+.guestNamesNote{margin:0;color:var(--soft);font-size:15px}
 .guestNameField label{display:block;margin-bottom:6px;font-weight:500}
 .guestDietField{margin-top:8px}
+.guestAllergyField{margin-top:8px}
+.multiChoiceField{min-width:0;margin:10px 0 0;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.multiChoiceField summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;color:var(--ink);font-weight:500;cursor:pointer;list-style:none}
+.multiChoiceField summary::-webkit-details-marker{display:none}
+.multiChoiceField summary:after{content:"+";color:var(--teal);font-size:20px;line-height:1}
+.multiChoiceField[open] summary{border-bottom:1px solid var(--line)}
+.multiChoiceField[open] summary:after{content:"−"}
+.multiChoiceOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;max-height:190px;overflow-y:auto;padding:8px 12px}
+.multiChoiceField>[data-choice-other]:not(.hide){width:calc(100% - 24px);margin:0 12px 12px!important}
+.choiceOption{display:flex;align-items:center;gap:8px;padding:5px 0;color:var(--soft);cursor:pointer}
+.choiceOption input{flex:0 0 16px;width:16px;height:16px;margin:0;accent-color:var(--teal)}
+.choiceOption:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .guestDetailsList{margin:0;padding-left:20px}
 .guestTypeTag{display:inline-block;padding:4px 10px;border-radius:99px;background:var(--sage);color:var(--ink);font-size:14px}
 .rateLine{margin:14px 0}
@@ -97,40 +127,43 @@ address{font-style:normal;color:var(--soft);margin:0 0 16px}
 .mapLink{display:inline-block;margin-top:12px;color:var(--teal);font-weight:500}
 footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
 .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-@media(min-width:900px){#guest{max-width:1200px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:52px}#guest>.hero,#guest>footer{grid-column:1/-1}#guest>section{min-width:0}}
+@media(min-width:900px){#guest{max-width:1200px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:52px}#guest>.hero,#guest>footer,#guest>#timings{grid-column:1/-1}#guest>section{min-width:0}#timingGroups{grid-template-columns:repeat(2,minmax(0,1fr))}#timings[data-guest-type="evening"] #timingGroups{grid-template-columns:1fr}}
 @media(max-width:720px){.chartGrid{grid-template-columns:1fr;gap:10px}.chartDisplay{gap:18px}.pieChart{flex-basis:116px}}
-@media(max-width:420px){.hero{padding:48px 18px 42px}.seg{flex-direction:column}.seg label{width:100%}}
+@media(max-width:420px){.hero{padding:0 0 36px}.heroContent{padding:18px 18px 0}.seg{flex-direction:column}.seg label{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
 <main class="wrap" id="guest">
   <header class="hero">
-    <div class="arch">
-      <p>Together with their families</p>
-      <h1>Emily<span>and</span>Louis</h1>
-      <p>invite you to celebrate</p>
+    <img class="heroPhoto" src="https://lemonadepictures.co.uk/wp-content/uploads/2024/04/best-kent-wedding-venue-marleybrook8-1024x682.jpg" width="1024" height="682" alt="Marleybrook House wedding venue">
+    <div class="heroContent">
+      <div class="arch">
+        <p>Together with their families</p>
+        <h1>Emily<span>and</span>Louis</h1>
+        <p>invite you to celebrate</p>
+      </div>
+      <p class="date">Thursday, August 12, 2027</p>
+      <p style="margin:0;color:var(--soft)">Marleybrook House</p>
+      <a class="btn" href="#rsvp">RSVP by April 30</a>
     </div>
-    <p class="date">Thursday, August 12, 2027</p>
-    <p style="margin:0;color:rgba(255,255,255,.9)">Marleybrook House</p>
-    <a class="btn" href="#rsvp">RSVP by April 30</a>
   </header>
 
-  <section>
-    <h2>Day guests</h2>
-    <p style="color:var(--soft);margin:0 0 8px">Timings and details to be confirmed.</p>
-    <div class="row"><b>TBC</b><div>Arrival and welcome</div></div>
-    <div class="row"><b>TBC</b><div>Ceremony on the lawn</div></div>
-    <div class="row"><b>TBC</b><div>Drinks and garden celebrations</div></div>
-    <div class="row"><b>Dress</b><div>Garden formal. Heels sink in grass, so block heels or flats are easier.</div></div>
-  </section>
-
-  <section>
-    <h2>Evening guests</h2>
-    <p style="color:var(--soft);margin:0 0 8px">Timings and details to be confirmed.</p>
-    <div class="row"><b>TBC</b><div>Evening reception opens</div></div>
-    <div class="row"><b>TBC</b><div>Food and speeches</div></div>
-    <div class="row"><b>TBC</b><div>Dancing and celebrations</div></div>
+  <section id="timings">
+    <h2>Wedding day timings</h2>
+    <div class="timingGroups" id="timingGroups">
+      <div class="timingGroup" id="daySchedule">
+        <h3>Day</h3>
+        <div class="row"><b>By 12 noon</b><div>Guests arrive</div></div>
+        <div class="row"><b>12:45 pm</b><div>Ceremony on the lawn</div></div>
+        <div class="row"><b>Midnight</b><div>Carriages</div></div>
+      </div>
+      <div class="timingGroup" id="eveningSchedule">
+        <h3>Evening</h3>
+        <div class="row"><b>5:30–6:00 pm</b><div>Evening guests arrive</div></div>
+        <div class="row"><b>Midnight</b><div>Carriages</div></div>
+      </div>
+    </div>
   </section>
 
   <section id="rsvp">
@@ -146,8 +179,6 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
           <label class="f" for="n" style="margin-top:0">Party size (including you)</label>
           <select id="n" required><option value="" selected disabled>Choose party size</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
           <div id="guestNameFields" class="guestNames hide"></div>
-          <label class="f" for="email">Email</label>
-          <input type="email" id="email" autocomplete="email">
 
           <label class="f" id="al">Attending?</label>
           <div class="seg" role="radiogroup" aria-labelledby="al">
@@ -166,11 +197,45 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
     </div>
   </section>
 
-  <section>
+  <section id="goodToKnow">
     <h2>Good to know</h2>
-    <div class="row"><b>Stay</b><div>A room block is held at the Vineyard Inn until May 15. Mention "Emily &amp; Louis."</div></div>
-    <div class="row"><b>Parking</b><div>Free on site. A shuttle runs from the inn every 20 minutes.</div></div>
-    <div class="row"><b>Questions</b><div>hello@emilyandlouis.example</div></div>
+    <div class="row"><b>Evening arrivals</b><div>The fun fair is open from 6:00 pm to 8:00 pm. Please get stuck in and make the most of it. Don't worry about coming to say hello as soon as you arrive; the fun fair is only open for a short time.</div></div>
+    <div class="row"><b>Irish Goodbye</b><div>Please don't feel you need to find us before you leave. We'd much rather you spend your evening enjoying the celebrations than searching for the wedding party. Please know how grateful we are that you joined us on our special day.</div></div>
+    <div class="row"><b>Parking</b><div>Cars can be left on site overnight. Please collect them between 9 and 10 am the next day.</div></div>
+    <div class="row"><b>Dress code</b><div>The dress code is smart and wedding-appropriate. No need for black tie, but we would love everyone to dress up and celebrate in style.</div></div>
+    <div class="row"><b>Colours to avoid</b><div><ul class="infoList"><li>White or green outfits</li><li>Black suits</li></ul></div></div>
+    <div class="row"><b>Local taxis</b><div><ul class="infoList">
+      <li>Cab Co Canterbury Taxis: <a href="tel:+441227455455">01227 455455</a></li>
+      <li>Kev's Taxis Canterbury: <a href="tel:+447887668940">07887 668940</a></li>
+      <li>Greenlight Taxis: <a href="tel:+441227722222">01227 722222</a></li>
+      <li>Minster Cars: <a href="tel:+441843606206">01843 606206</a></li>
+      <li>Mac's Cars: <a href="tel:+447594998468">07594 998468</a></li>
+      <li>Canterbury Taxis Ltd: <a href="tel:+441227444444">01227 444444</a></li>
+      <li>Sandwich Cars: <a href="tel:+441304617424">01304 617424</a></li>
+    </ul></div></div>
+    <div class="row"><b>Hotels nearby</b><div><ul class="infoList">
+      <li>Holiday Inn: Minster</li>
+      <li>Premier Inn: Minster and Canterbury</li>
+      <li>Travelodge: Sandwich and Canterbury</li>
+    </ul></div></div>
+  </section>
+
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <div class="faqList">
+      <details class="faqItem"><summary>Can I bring a plus-one?</summary><p>Due to the limited capacity of our venue, we are unfortunately unable to accommodate additional guests beyond those named on the invitation. We appreciate your understanding.</p></details>
+      <details class="faqItem"><summary>What is the address of the venue?</summary><p>Marleybrook House<br>Stourmouth Road, Canterbury<br>Kent CT3 1HP</p></details>
+      <details class="faqItem"><summary>When is the RSVP deadline?</summary><p>The RSVP deadline is 1 March. Please respond by this date to help us with our planning.</p></details>
+      <details class="faqItem"><summary>Is the venue indoors or outdoors?</summary><p>The venue is primarily outdoors, but there are indoor and paved areas available for guests to enjoy, weather permitting.</p></details>
+      <details class="faqItem"><summary>Where should I stay?</summary><p>We recommend booking accommodations in advance, as local hotels and guesthouses can fill up quickly.</p></details>
+      <details class="faqItem"><summary>Is parking available?</summary><p>Yes, parking is available at the venue for guests. Please follow the signs and instructions provided upon arrival. Cars can be left on site overnight and must be collected between 9 and 10 am the next day.</p></details>
+      <details class="faqItem"><summary>Are there taxis available?</summary><p>Yes, several local taxi companies serve the area. Their contact details are in Good to know. Booking is essential.</p></details>
+      <details class="faqItem"><summary>Can I take photos during the ceremony?</summary><p>We kindly ask that guests refrain from taking photos during the ceremony so everyone can be fully present. A professional photographer will capture the event, and we will share the photos with you afterward.</p></details>
+      <details class="faqItem"><summary>What time does the fun fair start?</summary><p>The fun fair will run from 6:00 pm to 8:00 pm.</p></details>
+      <details class="faqItem"><summary>What rides are available?</summary><p>The fun fair will feature a variety of rides and games suitable for all ages.</p></details>
+      <details class="faqItem"><summary>What about gifts?</summary><p>Your love, laughter and company on our wedding day are all we could wish for. For those who have asked, a contribution towards our future together would be warmly received.</p></details>
+      <details class="faqItem"><summary>Does the venue accept cash?</summary><p>No, the venue operates a cashless system.</p></details>
+    </div>
   </section>
 
   <section id="visit">
@@ -180,7 +245,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
     <a class="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Marleybrook+House%2C+Stourmouth+Road%2C+Canterbury%2C+Kent+CT3+1HP" target="_blank" rel="noopener">Open directions in Google Maps</a>
   </section>
 
-  <footer>Emily &amp; Louis · 08.12.27<br><a id="adminLink" href="#admin" style="color:var(--accent)">Admin</a> · <a href="?guest=day#rsvp" style="color:var(--accent)">Day RSVP</a> · <a href="?guest=evening#rsvp" style="color:var(--accent)">Evening RSVP</a></footer>
+  <footer>Emily &amp; Louis · 12/08/2027<br><a id="adminLink" href="#admin" style="color:var(--accent)">Admin</a> · <a href="?guest=day#rsvp" style="color:var(--accent)">Day RSVP</a> · <a href="?guest=evening#rsvp" style="color:var(--accent)">Evening RSVP</a></footer>
 </main>
 <main class="wrap hide" id="admin" style="max-width:760px">
   <header style="padding:36px 0 8px"><a href="#" style="color:var(--accent)">Back to invitation</a>
@@ -231,20 +296,29 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbwUCxw-cMb01N4TBkCs4ubbJPgwnIz0kJvHULrC2PJPKeggNdSRv6r-OQJqrBZu3jVAHw/exec';
+const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbzIqppxAZ8hpLeEFfftSNm2a6DrWXfciDRDOkrPXkyMCa4OtsCgf-ChFVr1wkL29zTA/exec';
 const requestedGuestType=new URLSearchParams(location.search).get('guest');
 const guestType=['day','evening'].includes(requestedGuestType)?requestedGuestType:'';
 let rows=[],unlocked=false,totalInvitedDay=0,totalInvitedEvening=0,adminPassword='',adminRefreshTimer=null,refreshInProgress=false;
+$('timings').dataset.guestType=guestType;
+$('daySchedule').classList.toggle('hide',guestType==='evening');
+$('eveningSchedule').classList.toggle('hide',guestType==='day');
 $('rsvpChoices').classList.toggle('hide',!!guestType);
 $('f').classList.toggle('hide',!guestType);
 $('rsvpTitle').textContent=guestType?`${guestType==='day'?'Day':'Evening'} guest RSVP`:'Will you join us?';
 $('inviteType').textContent=guestType?`This RSVP is for ${guestType} guests.`:'Choose the RSVP that matches your invitation.';
 function toggleGuestDietFields(){const accepted=document.querySelector('input[name=a]:checked')?.value==='yes';document.querySelectorAll('.guestDietField').forEach(field=>field.classList.toggle('hide',!accepted))}
 document.querySelectorAll('input[name=a]').forEach(r=>r.addEventListener('change',toggleGuestDietFields));
-const dietOptions=['None','Vegetarian','Vegan','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy','Halal','Kosher','Other'];
-function renderGuestNameFields(){const count=Number($('n').value),container=$('guestNameFields');container.innerHTML='';if(!count){container.classList.add('hide');return}container.classList.remove('hide');container.innerHTML=Array.from({length:count},(_,index)=>`<div class="guestNameField"><label for="guestName${index}">Guest ${index+1} full name</label><input type="text" id="guestName${index}" name="guestName" autocomplete="name" required><div class="guestDietField hide"><label for="guestDiet${index}">Guest ${index+1} dietary needs</label><select id="guestDiet${index}" name="guestDiet">${dietOptions.map(option=>`<option value="${option}">${option}</option>`).join('')}</select><input type="text" id="guestDietOther${index}" data-diet-other class="hide" placeholder="Tell us what we should know" aria-label="Guest ${index+1} other dietary needs" style="margin-top:10px"></div></div>`).join('');toggleGuestDietFields()}
+const dietOptions=['None','Vegetarian','Vegan','Gluten-free','Dairy-free','Halal','Kosher','Other'];
+const allergyOptions=['None','Peanuts','Tree nuts','Milk','Eggs','Fish','Shellfish','Wheat','Soy','Sesame','Sulphites','Mustard','Lupin','Other'];
+function renderChoiceGroup(type,index,title,options){const id=`${type}${index}`,label=`Guest ${index+1} ${title}`;return `<details class="multiChoiceField" data-choice-group="${type}" data-choice-title="${label}"><summary>${label}: None</summary><div class="multiChoiceOptions">${options.map((option,optionIndex)=>`<label class="choiceOption" for="${id}Option${optionIndex}"><input id="${id}Option${optionIndex}" type="checkbox" name="${type}" value="${option}"${option==='None'?' checked':''}><span>${option}</span></label>`).join('')}</div><input type="text" id="${id}Other" data-choice-other="${type}" class="hide" disabled placeholder="Tell us more" aria-label="Guest ${index+1} other ${title}"></details>`}
+function updateChoiceGroup(group,changed){const inputs=[...group.querySelectorAll('input[type=checkbox]')],none=inputs.find(input=>input.value==='None');if(changed?.checked){if(changed.value==='None')inputs.filter(input=>input!==none).forEach(input=>input.checked=false);else if(none)none.checked=false}const selected=inputs.filter(input=>input.checked&&input.value!=='None').map(input=>input.value),other=group.querySelector('[data-choice-other]'),needsOther=selected.includes('Other');group.querySelector('summary').textContent=`${group.dataset.choiceTitle}: ${selected.join(', ')||'None'}`;other.classList.toggle('hide',!needsOther);other.disabled=!needsOther;other.required=needsOther}
+function collectGuestChoices(type){return [...document.querySelectorAll(`[data-choice-group="${type}"]`)].map(group=>{const selected=[...group.querySelectorAll('input[type=checkbox]:checked')].filter(input=>input.value!=='None').map(input=>input.value);const other=group.querySelector('[data-choice-other]');return selected.map(value=>value==='Other'?`Other: ${other.value.trim()}`:value).join('; ')||'None'})}
+function hasIncompleteOtherChoices(){return [...document.querySelectorAll('[data-choice-group]')].some(group=>group.querySelector('input[value="Other"]:checked')&&!group.querySelector('[data-choice-other]').value.trim())}
+function splitChoiceValues(value){return String(value||'').split(';').map(choice=>choice.trim()).filter(Boolean)}
+function renderGuestNameFields(){const count=Number($('n').value),container=$('guestNameFields');container.innerHTML='';if(!count){container.classList.add('hide');return}container.classList.remove('hide');container.innerHTML='<p class="guestNamesNote">Please enter only the guests named on your invitation.</p>'+Array.from({length:count},(_,index)=>`<div class="guestNameField"><label for="guestName${index}">Guest ${index+1} full name</label><input type="text" id="guestName${index}" name="guestName" autocomplete="name" required><div class="guestDietField hide">${renderChoiceGroup('guestDiet',index,'dietary needs',dietOptions)}${renderChoiceGroup('guestAllergy',index,'allergies',allergyOptions)}</div></div>`).join('');container.querySelectorAll('[data-choice-group]').forEach(group=>updateChoiceGroup(group));toggleGuestDietFields()}
 $('n').addEventListener('change',renderGuestNameFields);
- $('guestNameFields').addEventListener('change',event=>{if(event.target.matches('[name=guestDiet]'))event.target.parentElement.querySelector('[data-diet-other]').classList.toggle('hide',event.target.value!=='Other')});
+ $('guestNameFields').addEventListener('change',event=>{const group=event.target.closest('[data-choice-group]');if(group)updateChoiceGroup(group,event.target.matches('input[type=checkbox]')?event.target:null)});
 renderGuestNameFields();
 function route(){const adminView=location.hash==='#admin';if(!adminView){clearInterval(adminRefreshTimer);adminRefreshTimer=null;unlocked=false;rows=[];totalInvitedDay=0;totalInvitedEvening=0;adminPassword=''}$('admin').classList.toggle('hide',!adminView);$('guest').classList.toggle('hide',adminView);$('gate').classList.toggle('hide',unlocked);$('dash').classList.toggle('hide',!unlocked)}
 function requestJsonp(params){return new Promise((resolve,reject)=>{
@@ -339,19 +413,26 @@ function showThanks(d){const f=esc(d.name.split(' ')[0]);
  $('formWrap').classList.add('hide');$('thanks').classList.remove('hide')}
  $('f').addEventListener('submit',async e=>{
  e.preventDefault();$('err').textContent='';
- const a=document.querySelector('input[name=a]:checked'),partySize=Number($('n').value),guestNames=[...document.querySelectorAll('[name=guestName]')].map(input=>input.value.trim()),email=$('email').value.trim();
+ const a=document.querySelector('input[name=a]:checked'),partySize=Number($('n').value),guestNames=[...document.querySelectorAll('[name=guestName]')].map(input=>input.value.trim());
  if(!guestType){$('err').textContent='Use your Day or Evening guest RSVP link to reply.';return}
  if(!partySize){$('err').textContent='Choose your party size first.';return}
  if(guestNames.length!==partySize||guestNames.some(name=>!name)){$('err').textContent='Enter the full name of every guest in your party.';return}
- if(!/^\S+@\S+\.\S+$/.test(email)){$('err').textContent='Enter a valid email address.';return}
  if(!a){$('err').textContent='Choose whether you can attend.';return}
  const yes=a.value==='yes';
- const guestDiets=yes?[...document.querySelectorAll('[name=guestDiet]')].map(select=>select.value==='Other'?`Other: ${select.parentElement.querySelector('[data-diet-other]').value.trim()||'Not specified'}`:select.value):[];
+ if(yes&&hasIncompleteOtherChoices()){$('err').textContent='Add details for each "Other" dietary need or allergy.';return}
+ const guestDiets=yes?collectGuestChoices('guestDiet'):[];
+ const guestAllergies=yes?collectGuestChoices('guestAllergy'):[];
  const diet=guestDiets.filter(value=>value&&value!=='None').join('; ');
- const d={name:guestNames[0],guestNames,guestDiets,email,guestType,attending:a.value,guests:partySize,diet,note:$('note').value.trim(),website:$('company').value};
+ const allergies=guestAllergies.filter(value=>value&&value!=='None').join('; ');
+ const d={name:guestNames[0],guestNames,guestDiets,guestAllergies,guestType,attending:a.value,guests:partySize,diet,allergies,note:$('note').value.trim(),website:$('company').value};
  if(!RSVP_ENDPOINT.startsWith('https://script.google.com/macros/s/')){$('err').textContent='RSVP submissions are not set up yet. Please contact Emily and Louis.';return}
  $('send').disabled=true;$('send').textContent='Sending...';
- try{await fetch(RSVP_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});showThanks(d)}
+ try{
+  const response=await fetch(RSVP_ENDPOINT,{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+  const result=await response.json();
+  if(!result.ok){$('err').textContent=result.duplicateNames?.length?`Already recorded as accepting: ${result.duplicateNames.join(', ')}. Contact Emily and Louis if you need to change an existing RSVP.`:'Your RSVP could not be saved. Check your details and try again.';return}
+  showThanks(d)
+ }
  catch(e){$('err').textContent='Your reply could not be sent. Check your connection and try again.'}
  finally{$('send').disabled=false;$('send').textContent='Send RSVP'}
 });
@@ -377,12 +458,12 @@ function render(){
  $('eveningProgressFill').style.width=`${eveningRate}%`;$('eveningProgressFill').parentElement.setAttribute('aria-valuenow',String(Math.round(eveningRate)));
  $('dayRateText').textContent=totalInvitedDay?`${dayPeople} of ${totalInvitedDay} day guests replied (${Math.round(dayRate)}%).`:'Enter the number invited to calculate the day response rate.';
  $('eveningRateText').textContent=totalInvitedEvening?`${eveningPeople} of ${totalInvitedEvening} evening guests replied (${Math.round(eveningRate)}%).`:'Enter the number invited to calculate the evening response rate.';
- const m={};yes.forEach(r=>{const guestDiets=Array.isArray(r.guestDiets)&&r.guestDiets.length?r.guestDiets:(r.diet?[r.diet]:[]);guestDiets.forEach(value=>{if(value&&value!=='None'){const k=['Vegetarian','Vegan','Gluten-free','Dairy-free','Nut allergy','Shellfish allergy','Halal','Kosher'].includes(value)?value:'Other';m[k]=(m[k]||0)+1}})});
+ const m={};yes.forEach(r=>{const guestDiets=Array.isArray(r.guestDiets)&&r.guestDiets.length?r.guestDiets:(r.diet?[r.diet]:[]);guestDiets.flatMap(splitChoiceValues).forEach(value=>{if(value&&value!=='None'){const k=['Vegetarian','Vegan','Gluten-free','Dairy-free','Halal','Kosher'].includes(value)?value:'Other';m[k]=(m[k]||0)+1}});(r.guestAllergies||[]).flatMap(splitChoiceValues).forEach(value=>{if(value&&value!=='None'){const allergy=value.startsWith('Other:')?'Other':value;const key=`Allergy: ${allergy}`;m[key]=(m[key]||0)+1}})});
  const mx=Math.max(1,...Object.values(m));
  $('meals').innerHTML=Object.entries(m).map(([k,v])=>`<div class="bar"><span style="min-width:44px">${v}</span><i style="width:${v/mx*55}%"></i><span>${esc(k)}</span></div>`).join('')||'<p style="color:var(--soft)">No dietary needs reported yet.</p>';
  $('empty').classList.toggle('hide',rows.length>0);
  const openDetails=new Set([...document.querySelectorAll('#tbl details[open]')].map(details=>details.dataset.detailsRow));
- $('tbl').querySelector('tbody').innerHTML=rows.map(r=>{const invitation=r.guestType==='day'?'Day':r.guestType==='evening'?'Evening':'Unassigned';const names=Array.isArray(r.guestNames)&&r.guestNames.length?r.guestNames:[r.name];const guestDiets=Array.isArray(r.guestDiets)?r.guestDiets:[];const guestDetails=names.map((name,index)=>`<li>${esc(name)}${guestDiets[index]&&guestDiets[index]!=='None'?` <span style="color:var(--soft)">· ${esc(guestDiets[index])}</span>`:''}</li>`).join('');const legacyDiet=!guestDiets.length&&r.diet?`<dt>Previous dietary response</dt><dd>${esc(r.diet)}</dd>`:'';const detailsOpen=openDetails.has(String(r.rowNumber))?' open':'';return `<tr><td><span class="guestTypeTag">${invitation}</span></td><td>${esc(r.name)}<br><small style="color:var(--soft)">${esc(r.email)}</small></td><td>${r.attending==='yes'?'Accepted':'Declined'}</td><td>${r.guests}</td><td><details class="responseDetails" data-details-row="${r.rowNumber}"${detailsOpen}><summary>View details</summary><dl><dt>Guests &amp; dietary</dt><dd><ul class="guestDetailsList">${guestDetails}</ul></dd>${legacyDiet}<dt>Note</dt><dd>${esc(r.note)||'None'}</dd></dl></details></td><td><button class="removeResponse" type="button" data-remove-row="${r.rowNumber}">Remove</button></td></tr>`}).join('');
+ $('tbl').querySelector('tbody').innerHTML=rows.map(r=>{const invitation=r.guestType==='day'?'Day':r.guestType==='evening'?'Evening':'Unassigned';const names=Array.isArray(r.guestNames)&&r.guestNames.length?r.guestNames:[r.name];const guestDiets=Array.isArray(r.guestDiets)?r.guestDiets:[];const guestAllergies=Array.isArray(r.guestAllergies)?r.guestAllergies:[];const guestDetails=names.map((name,index)=>{const diets=splitChoiceValues(guestDiets[index]).filter(value=>value!=='None'),allergies=splitChoiceValues(guestAllergies[index]).filter(value=>value!=='None');return `<li>${esc(name)}${diets.length?` <span style="color:var(--soft)">· ${diets.map(esc).join(', ')}</span>`:''}${allergies.length?` <span style="color:var(--accent)">· Allergy: ${allergies.map(esc).join(', ')}</span>`:''}</li>`}).join('');const legacyDiet=!guestDiets.length&&r.diet?`<dt>Previous dietary response</dt><dd>${esc(r.diet)}</dd>`:'';const detailsOpen=openDetails.has(String(r.rowNumber))?' open':'';return `<tr><td><span class="guestTypeTag">${invitation}</span></td><td>${esc(r.name)}${r.email?`<br><small style="color:var(--soft)">${esc(r.email)}</small>`:''}</td><td>${r.attending==='yes'?'Accepted':'Declined'}</td><td>${r.guests}</td><td><details class="responseDetails" data-details-row="${r.rowNumber}"${detailsOpen}><summary>View details</summary><dl><dt>Guests, diet &amp; allergies</dt><dd><ul class="guestDetailsList">${guestDetails}</ul></dd>${legacyDiet}<dt>Note</dt><dd>${esc(r.note)||'None'}</dd></dl></details></td><td><button class="removeResponse" type="button" data-remove-row="${r.rowNumber}">Remove</button></td></tr>`}).join('');
  $('clearResponses').disabled=rows.length===0}
 $('lock').addEventListener('click',()=>{clearInterval(adminRefreshTimer);adminRefreshTimer=null;unlocked=false;rows=[];adminPassword='';$('pw').value='';route()});
 $('tbl').addEventListener('click',async event=>{
@@ -418,7 +499,7 @@ $('saveTotal').addEventListener('click',async()=>{
 });
 $('csv').addEventListener('click',()=>{
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv=['Invitation,Contact,Email,Reply,Party size,Guest names,Guest dietary needs,Note'].concat(rows.map(r=>[r.guestType,r.name,r.email,r.attending,r.guests,(r.guestNames||[]).join('; '),(r.guestDiets||[]).join('; '),r.note].map(q).join(','))).join('\n');
+ const csv=['Invitation,Contact,Email,Reply,Party size,Guest names,Guest dietary needs,Guest allergies,Note'].concat(rows.map(r=>[r.guestType,r.name,r.email,r.attending,r.guests,(r.guestNames||[]).join('; '),(r.guestDiets||[]).join('; '),(r.guestAllergies||[]).join('; '),r.note].map(q).join(','))).join('\n');
  const link=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
  link.href=url;link.download='rsvp-responses.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 });

@@ -1,5 +1,5 @@
 const SHEET_NAME = 'RSVP Responses';
-const HEADERS = ['Submitted at', 'Name', 'Email', 'Reply', 'Guests', 'Dietary needs', 'Note', 'Invitation type', 'Guest names', 'Guest dietary needs'];
+const HEADERS = ['Submitted at', 'Name', 'Email', 'Reply', 'Guests', 'Dietary needs', 'Note', 'Invitation type', 'Guest names', 'Guest dietary needs', 'Guest allergies'];
 
 function doPost(e) {
   try {
@@ -13,32 +13,44 @@ function doPost(e) {
     const guestType = response.guestType;
     const guestNames = Array.isArray(response.guestNames) ? response.guestNames.map(name => clean_(name, 120)) : [];
     const guestDiets = Array.isArray(response.guestDiets) ? response.guestDiets.map(diet => clean_(diet, 200)) : [];
+    const guestAllergies = Array.isArray(response.guestAllergies) ? response.guestAllergies.map(allergy => clean_(allergy, 200)) : [];
     const diet = clean_(response.diet, 120);
     const note = clean_(response.note, 1000);
     const validGuests = guests >= 1 && guests <= 4;
     const validGuestDiets = attending === 'yes' ? guestDiets.length === guests : guestDiets.length === 0;
+    const validGuestAllergies = attending === 'yes' ? guestAllergies.length === guests : guestAllergies.length === 0;
 
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !['day', 'evening'].includes(guestType) ||
+    if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || !['day', 'evening'].includes(guestType) ||
       guestNames.length !== guests || guestNames.some(guestName => !guestName) ||
-      !['yes', 'no'].includes(attending) || !Number.isInteger(guests) || !validGuests || !validGuestDiets) {
+      !['yes', 'no'].includes(attending) || !Number.isInteger(guests) || !validGuests || !validGuestDiets || !validGuestAllergies) {
       return json_(false);
     }
 
-    const sheet = getSheet_();
-    sheet.appendRow([
-      new Date(),
-      safeCell_(name),
-      safeCell_(email),
-      attending === 'yes' ? 'Accepted' : 'Declined',
-      guests,
-      safeCell_(diet),
-      safeCell_(note),
-      guestType,
-      JSON.stringify(guestNames.map(safeCell_)),
-      JSON.stringify(guestDiets.map(safeCell_))
-    ]);
-    return json_(true);
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const sheet = getSheet_();
+      const duplicateNames = findAcceptedDuplicates_(sheet, guestNames);
+      if (duplicateNames.length) return json_(false, { duplicateNames: duplicateNames });
+      sheet.appendRow([
+        new Date(),
+        safeCell_(name),
+        safeCell_(email),
+        attending === 'yes' ? 'Accepted' : 'Declined',
+        guests,
+        safeCell_(diet),
+        safeCell_(note),
+        guestType,
+        JSON.stringify(guestNames.map(safeCell_)),
+        JSON.stringify(guestDiets.map(safeCell_)),
+        JSON.stringify(guestAllergies.map(safeCell_))
+      ]);
+      return json_(true);
+    } finally {
+      lock.releaseLock();
+    }
   } catch (error) {
+    console.error('RSVP submission failed:', error);
     return json_(false);
   }
 }
@@ -113,7 +125,8 @@ function doGet(e) {
                 note: String(row[6]),
                 guestType: String(row[7] || ''),
                 guestNames: parseGuestNames_(row[8], row[1]),
-                guestDiets: parseGuestDiets_(row[9])
+                guestDiets: parseGuestDiets_(row[9]),
+                guestAllergies: parseGuestDiets_(row[10])
               }))
             };
           }
@@ -121,6 +134,7 @@ function doGet(e) {
       }
     }
   } catch (error) {
+    console.error('Admin request failed:', error);
     result = { ok: false };
   }
 
@@ -129,7 +143,11 @@ function doGet(e) {
 }
 
 function getSheet_() {
-  const spreadsheet = SpreadsheetApp.getActiveSpreadsheet();
+  const spreadsheetId = PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');
+  const spreadsheet = spreadsheetId
+    ? SpreadsheetApp.openById(spreadsheetId)
+    : SpreadsheetApp.getActiveSpreadsheet();
+  if (!spreadsheet) throw new Error('Set SPREADSHEET_ID in Apps Script project properties.');
   let sheet = spreadsheet.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = spreadsheet.insertSheet(SHEET_NAME);
   if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
@@ -144,6 +162,30 @@ function parseGuestNames_(value, fallbackName) {
   } catch (error) {
     return fallbackName ? [String(fallbackName)] : [];
   }
+}
+
+function findAcceptedDuplicates_(sheet, guestNames) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return [];
+  const acceptedNames = new Set();
+  sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues().forEach(row => {
+    if (row[3] !== 'Accepted') return;
+    parseGuestNames_(row[8], row[1]).forEach(name => acceptedNames.add(normalizeGuestName_(name)));
+  });
+  const duplicates = [];
+  const reported = new Set();
+  guestNames.forEach(name => {
+    const normalized = normalizeGuestName_(name);
+    if (acceptedNames.has(normalized) && !reported.has(normalized)) {
+      duplicates.push(name);
+      reported.add(normalized);
+    }
+  });
+  return duplicates;
+}
+
+function normalizeGuestName_(name) {
+  return String(name || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 function clean_(value, maxLength) {
@@ -169,8 +211,8 @@ function constantTimeEquals_(expected, actual) {
   return difference === 0;
 }
 
-function json_(ok) {
-  return ContentService.createTextOutput(JSON.stringify({ ok: ok }))
+function json_(ok, details) {
+  return ContentService.createTextOutput(JSON.stringify(Object.assign({ ok: ok }, details || {})))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
