@@ -180,6 +180,9 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
           <select id="n" required><option value="" selected disabled>Choose party size</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
           <div id="guestNameFields" class="guestNames hide"></div>
 
+          <label class="f" for="email">Email address</label>
+          <input type="email" id="email" autocomplete="email" required placeholder="you@example.com">
+
           <label class="f" id="al">Attending?</label>
           <div class="seg" role="radiogroup" aria-labelledby="al">
             <label><input type="radio" name="a" value="yes"> Joyfully accepts</label>
@@ -296,7 +299,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbzIqppxAZ8hpLeEFfftSNm2a6DrWXfciDRDOkrPXkyMCa4OtsCgf-ChFVr1wkL29zTA/exec';
+const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbyKXz_PQiLTMKcvoOaK-5Y6eNg-K0JvDySxiSJfTRhR7afSLjeJyxtbaFu0zsK3iiXcmQ/exec';
 const requestedGuestType=new URLSearchParams(location.search).get('guest');
 const guestType=['day','evening'].includes(requestedGuestType)?requestedGuestType:'';
 let rows=[],unlocked=false,totalInvitedDay=0,totalInvitedEvening=0,adminPassword='',adminRefreshTimer=null,refreshInProgress=false;
@@ -408,8 +411,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&unlocked&
  catch(e){$('responseStatus').textContent='Could not refresh responses. Check the connection and try again.'}
  finally{button.disabled=false;button.textContent='Refresh responses'}
 });
-function showThanks(d){const f=esc(d.name.split(' ')[0]);
+function showThanks(d,emailSent){const f=esc(d.name.split(' ')[0]);
  $('thanks').innerHTML=d.attending==='yes'?`<h3>See you there, ${f}!</h3><p>We saved ${d.guests} ${d.guests==1?'seat':'seats'} for you.</p>`:`<h3>We'll miss you, ${f}.</h3><p>Thank you for letting us know.</p>`;
+ $('thanks').innerHTML+=emailSent===true?'<p>A confirmation email was submitted for sending. Please check your inbox and spam folder.</p>':'<p>Your RSVP was saved, but we could not confirm that an email was sent. Please do not submit again; contact Emily and Louis if you need confirmation.</p>';
  $('formWrap').classList.add('hide');$('thanks').classList.remove('hide')}
  $('f').addEventListener('submit',async e=>{
  e.preventDefault();$('err').textContent='';
@@ -417,6 +421,8 @@ function showThanks(d){const f=esc(d.name.split(' ')[0]);
  if(!guestType){$('err').textContent='Use your Day or Evening guest RSVP link to reply.';return}
  if(!partySize){$('err').textContent='Choose your party size first.';return}
  if(guestNames.length!==partySize||guestNames.some(name=>!name)){$('err').textContent='Enter the full name of every guest in your party.';return}
+ const email=$('email').value.trim();
+ if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('err').textContent='Enter a valid email address for your RSVP confirmation.';return}
  if(!a){$('err').textContent='Choose whether you can attend.';return}
  const yes=a.value==='yes';
  if(yes&&hasIncompleteOtherChoices()){$('err').textContent='Add details for each "Other" dietary need or allergy.';return}
@@ -424,14 +430,14 @@ function showThanks(d){const f=esc(d.name.split(' ')[0]);
  const guestAllergies=yes?collectGuestChoices('guestAllergy'):[];
  const diet=guestDiets.filter(value=>value&&value!=='None').join('; ');
  const allergies=guestAllergies.filter(value=>value&&value!=='None').join('; ');
- const d={name:guestNames[0],guestNames,guestDiets,guestAllergies,guestType,attending:a.value,guests:partySize,diet,allergies,note:$('note').value.trim(),website:$('company').value};
+ const d={name:guestNames[0],email,guestNames,guestDiets,guestAllergies,guestType,attending:a.value,guests:partySize,diet,allergies,note:$('note').value.trim(),website:$('company').value};
  if(!RSVP_ENDPOINT.startsWith('https://script.google.com/macros/s/')){$('err').textContent='RSVP submissions are not set up yet. Please contact Emily and Louis.';return}
  $('send').disabled=true;$('send').textContent='Sending...';
  try{
   const response=await fetch(RSVP_ENDPOINT,{method:'POST',mode:'cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
   const result=await response.json();
   if(!result.ok){$('err').textContent=result.duplicateNames?.length?`Already recorded as accepting: ${result.duplicateNames.join(', ')}. Contact Emily and Louis if you need to change an existing RSVP.`:'Your RSVP could not be saved. Check your details and try again.';return}
-  showThanks(d)
+  showThanks(d,result.emailSent)
  }
  catch(e){$('err').textContent='Your reply could not be sent. Check your connection and try again.'}
  finally{$('send').disabled=false;$('send').textContent='Send RSVP'}

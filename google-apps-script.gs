@@ -20,7 +20,7 @@ function doPost(e) {
     const validGuestDiets = attending === 'yes' ? guestDiets.length === guests : guestDiets.length === 0;
     const validGuestAllergies = attending === 'yes' ? guestAllergies.length === guests : guestAllergies.length === 0;
 
-    if (!name || (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || !['day', 'evening'].includes(guestType) ||
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !name || !['day', 'evening'].includes(guestType) ||
       guestNames.length !== guests || guestNames.some(guestName => !guestName) ||
       !['yes', 'no'].includes(attending) || !Number.isInteger(guests) || !validGuests || !validGuestDiets || !validGuestAllergies) {
       return json_(false);
@@ -45,10 +45,11 @@ function doPost(e) {
         JSON.stringify(guestDiets.map(safeCell_)),
         JSON.stringify(guestAllergies.map(safeCell_))
       ]);
-      return json_(true);
     } finally {
       lock.releaseLock();
     }
+    const emailSent = sendConfirmationEmail_(email, name, attending, guests, guestNames, guestType);
+    return json_(true, { emailSent: emailSent });
   } catch (error) {
     console.error('RSVP submission failed:', error);
     return json_(false);
@@ -186,6 +187,93 @@ function findAcceptedDuplicates_(sheet, guestNames) {
 
 function normalizeGuestName_(name) {
   return String(name || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+// Run this from the Apps Script editor to send a sample confirmation email to your own Google account.
+function testConfirmationEmail() {
+  console.log('Emails left today: ' + MailApp.getRemainingDailyQuota());
+  const sent = sendConfirmationEmail_(Session.getEffectiveUser().getEmail(), 'Alex Sample', 'yes', 2, ['Alex Sample', 'Sam Sample'], 'day');
+  if (!sent) throw new Error('Test email failed. See the log above.');
+  console.log('Test email sent to your own Google account.');
+}
+
+function sendConfirmationEmail_(email, name, attending, guests, guestNames, guestType) {
+  const accepted = attending === 'yes';
+  const guestList = guestNames.join(', ');
+  const subject = 'RSVP received - Emily and Louis';
+  const body = accepted
+    ? 'Dear ' + name + ',\n\nThank you! We have received your RSVP for ' + guests + ' guest' + (guests === 1 ? '' : 's') + ' (' + guestType + ' invitation).\n\n' +
+      'We have recorded: ' + guestList + '.\n\nWe look forward to celebrating with you on 12 August 2027 at Marleybrook House.\n\nWith love,\nEmily and Louis'
+    : 'Dear ' + name + ',\n\nThank you for letting us know. We have received your regretful response for ' + guests + ' guest' + (guests === 1 ? '' : 's') + ' (' + guestType + ' invitation).\n\n' +
+      'You will be missed on 12 August 2027.\n\nWith love,\nEmily and Louis';
+  try {
+    MailApp.sendEmail({
+      to: email,
+      subject: subject,
+      body: body,
+      htmlBody: confirmationHtml_(name, accepted, guestNames, guestType),
+      name: 'Emily and Louis'
+    });
+    return true;
+  } catch (error) {
+    console.error('Confirmation email failed:', error);
+    return false;
+  }
+}
+
+// Email apps ignore <style> blocks and CSS variables, so the layout uses tables and inline styles.
+function confirmationHtml_(name, accepted, guestNames, guestType) {
+  const serif = "font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;";
+  const sans = "font-family:Jost,'Helvetica Neue',Arial,sans-serif;";
+  const photo = 'https://lemonadepictures.co.uk/wp-content/uploads/2024/04/best-kent-wedding-venue-marleybrook8-1024x682.jpg';
+  const directions = 'https://www.google.com/maps/search/?api=1&query=Marleybrook+House%2C+Stourmouth+Road%2C+Canterbury%2C+Kent+CT3+1HP';
+
+  const detailRow = (label, value) =>
+    '<tr><td width="110" valign="top" style="' + sans + 'padding:12px 0;border-bottom:1px solid #DCE2D5;font-size:15px;line-height:1.6;font-weight:500;color:#145C43">' + label + '</td>' +
+    '<td valign="top" style="' + sans + 'padding:12px 0;border-bottom:1px solid #DCE2D5;font-size:15px;line-height:1.6;color:#64766A">' + value + '</td></tr>';
+
+  const timings = guestType === 'day'
+    ? detailRow('By 12 noon', 'Guests arrive') + detailRow('12:45 pm', 'Ceremony on the lawn')
+    : detailRow('5:30&ndash;6:00 pm', 'Evening guests arrive');
+
+  const details = accepted
+    ? '<p style="' + serif + 'margin:28px 0 4px;font-size:26px;color:#32836F">Your party</p>' +
+      '<div style="' + sans + 'background:#E2EEDC;border-radius:8px;padding:14px 18px;font-size:16px;line-height:1.8;color:#293E32">' +
+      guestNames.map(escapeHtml_).join('<br>') + '</div>' +
+      '<p style="' + serif + 'margin:28px 0 4px;font-size:26px;color:#145C43">The details</p>' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' +
+      detailRow('Date', 'Thursday, 12 August 2027') +
+      timings +
+      detailRow('Midnight', 'Carriages') +
+      detailRow('Venue', 'Marleybrook House<br>Stourmouth Road, Canterbury<br>Kent CT3 1HP') +
+      '</table>' +
+      '<p style="margin:28px 0 0;text-align:center"><a href="' + directions + '" style="' + sans + 'display:inline-block;background:#F0BF4F;color:#294438;text-decoration:none;font-size:16px;font-weight:500;padding:14px 34px;border-radius:999px">Get directions</a></p>'
+    : '';
+
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"></head>' +
+    '<body style="margin:0;padding:0;background:#FFF9EF">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFF9EF"><tr><td align="center" style="padding:24px 12px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="max-width:560px;border:1px solid #DCE2D5">' +
+    '<tr><td><img src="' + photo + '" width="560" alt="Marleybrook House" style="display:block;width:100%;height:auto;border:0"></td></tr>' +
+    '<tr><td align="center" style="padding:28px 24px 0">' +
+    '<div style="' + serif + 'font-style:italic;font-size:52px;line-height:1;color:#263E32">Emily</div>' +
+    '<div style="' + serif + 'font-size:24px;line-height:1.4;color:#145C43">and</div>' +
+    '<div style="' + serif + 'font-style:italic;font-size:52px;line-height:1;color:#263E32">Louis</div>' +
+    '<div style="' + sans + 'margin-top:14px;font-size:16px;color:#64766A">12 August 2027 &middot; Marleybrook House</div>' +
+    '<div style="width:60px;height:3px;background:#F0BF4F;margin:22px auto 0;font-size:0">&nbsp;</div>' +
+    '</td></tr>' +
+    '<tr><td style="padding:24px 24px 32px">' +
+    '<p style="' + serif + 'margin:0 0 12px;text-align:center;font-style:italic;font-size:32px;color:#145C43">' + (accepted ? 'We can&rsquo;t wait to see you' : 'You will be missed') + '</p>' +
+    '<p style="' + sans + 'margin:0;text-align:center;font-size:16px;line-height:1.7;color:#293E32">Dear ' + escapeHtml_(name) + ',<br>' +
+    (accepted ? 'Thank you! We have received your RSVP.' : 'Thank you for letting us know. We have received your response.') + '</p>' +
+    details +
+    '</td></tr>' +
+    '<tr><td align="center" bgcolor="#145C43" style="padding:22px;' + serif + 'font-style:italic;font-size:24px;color:#FFF9EF">With love,<br>Emily and Louis</td></tr>' +
+    '</table></td></tr></table></body></html>';
+}
+
+function escapeHtml_(value) {
+  return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 }
 
 function clean_(value, maxLength) {
