@@ -16,7 +16,7 @@ function doPost(e) {
     const guestAllergies = Array.isArray(response.guestAllergies) ? response.guestAllergies.map(allergy => clean_(allergy, 200)) : [];
     const diet = clean_(response.diet, 120);
     const note = clean_(response.note, 1000);
-    const validGuests = guests >= 1 && guests <= 4;
+    const validGuests = guests >= 1 && guests <= 6;
     const validGuestDiets = attending === 'yes' ? guestDiets.length === guests : guestDiets.length === 0;
     const validGuestAllergies = attending === 'yes' ? guestAllergies.length === guests : guestAllergies.length === 0;
 

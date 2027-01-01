@@ -55,6 +55,9 @@ section:nth-of-type(even) h2{color:var(--accent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px 20px;box-shadow:0 8px 24px rgba(41,68,56,.06)}
 label.f{display:block;margin:18px 0 6px;font-weight:500}
 input[type=text],input[type=email],input[type=password],select,textarea{width:100%;padding:12px 14px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.emailSuggestion{margin:8px 0 0;color:var(--soft);font-size:15px;overflow-wrap:anywhere}
+.emailSuggestion button{padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:500;text-decoration:underline;cursor:pointer;overflow-wrap:anywhere}
+.emailSuggestion button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .seg{display:flex;gap:10px}
 .seg label{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .seg input{position:absolute;opacity:0}
@@ -145,7 +148,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
       </div>
       <p class="date">Thursday, August 12, 2027</p>
       <p style="margin:0;color:var(--soft)">Marleybrook House</p>
-      <a class="btn" href="#rsvp">RSVP by April 30</a>
+      <a class="btn" href="#rsvp">RSVP by 1 March</a>
     </div>
   </header>
 
@@ -177,11 +180,12 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
       <div id="formWrap">
         <form id="f" class="hide" novalidate>
           <label class="f" for="n" style="margin-top:0">Party size (including you)</label>
-          <select id="n" required><option value="" selected disabled>Choose party size</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+          <select id="n" required><option value="" selected disabled>Choose party size</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
           <div id="guestNameFields" class="guestNames hide"></div>
 
           <label class="f" for="email">Email address</label>
-          <input type="email" id="email" autocomplete="email" required placeholder="you@example.com">
+          <input type="email" id="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="emailSuggestion">
+          <p id="emailSuggestion" class="emailSuggestion" aria-live="polite"></p>
 
           <label class="f" id="al">Attending?</label>
           <div class="seg" role="radiogroup" aria-labelledby="al">
@@ -204,7 +208,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
     <h2>Good to know</h2>
     <div class="row"><b>Evening arrivals</b><div>The fun fair is open from 6:00 pm to 8:00 pm. Please get stuck in and make the most of it. Don't worry about coming to say hello as soon as you arrive; the fun fair is only open for a short time.</div></div>
     <div class="row"><b>Irish Goodbye</b><div>Please don't feel you need to find us before you leave. We'd much rather you spend your evening enjoying the celebrations than searching for the wedding party. Please know how grateful we are that you joined us on our special day.</div></div>
-    <div class="row"><b>Parking</b><div>Cars can be left on site overnight. Please collect them between 9 and 10 am the next day.</div></div>
+    <div class="row"><b>Parking</b><div>Cars can be left on site overnight. Please collect them by 9:30 am the next day at the latest.</div></div>
     <div class="row"><b>Dress code</b><div>The dress code is smart and wedding-appropriate. No need for black tie, but we would love everyone to dress up and celebrate in style.</div></div>
     <div class="row"><b>Colours to avoid</b><div><ul class="infoList"><li>White or green outfits</li><li>Black suits</li></ul></div></div>
     <div class="row"><b>Local taxis</b><div><ul class="infoList">
@@ -231,7 +235,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
       <details class="faqItem"><summary>When is the RSVP deadline?</summary><p>The RSVP deadline is 1 March. Please respond by this date to help us with our planning.</p></details>
       <details class="faqItem"><summary>Is the venue indoors or outdoors?</summary><p>The venue is primarily outdoors, but there are indoor and paved areas available for guests to enjoy, weather permitting.</p></details>
       <details class="faqItem"><summary>Where should I stay?</summary><p>We recommend booking accommodations in advance, as local hotels and guesthouses can fill up quickly.</p></details>
-      <details class="faqItem"><summary>Is parking available?</summary><p>Yes, parking is available at the venue for guests. Please follow the signs and instructions provided upon arrival. Cars can be left on site overnight and must be collected between 9 and 10 am the next day.</p></details>
+      <details class="faqItem"><summary>Is parking available?</summary><p>Yes, parking is available at the venue for guests. Please follow the signs and instructions provided upon arrival. Cars can be left on site overnight and must be collected by 9:30 am the next day at the latest.</p></details>
       <details class="faqItem"><summary>Are there taxis available?</summary><p>Yes, several local taxi companies serve the area. Their contact details are in Good to know. Booking is essential.</p></details>
       <details class="faqItem"><summary>Can I take photos during the ceremony?</summary><p>We kindly ask that guests refrain from taking photos during the ceremony so everyone can be fully present. A professional photographer will capture the event, and we will share the photos with you afterward.</p></details>
       <details class="faqItem"><summary>What time does the fun fair start?</summary><p>The fun fair will run from 6:00 pm to 8:00 pm.</p></details>
@@ -248,7 +252,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
     <a class="mapLink" href="https://www.google.com/maps/search/?api=1&amp;query=Marleybrook+House%2C+Stourmouth+Road%2C+Canterbury%2C+Kent+CT3+1HP" target="_blank" rel="noopener">Open directions in Google Maps</a>
   </section>
 
-  <footer>Emily &amp; Louis · 12/08/2027<br><a id="adminLink" href="#admin" style="color:var(--accent)">Admin</a> · <a href="?guest=day#rsvp" style="color:var(--accent)">Day RSVP</a> · <a href="?guest=evening#rsvp" style="color:var(--accent)">Evening RSVP</a></footer>
+  <footer>Emily &amp; Louis · 12/08/2027<br><a id="adminLink" href="#admin" style="color:var(--accent)">Admin</a></footer>
 </main>
 <main class="wrap hide" id="admin" style="max-width:760px">
   <header style="padding:36px 0 8px"><a href="#" style="color:var(--accent)">Back to invitation</a>
@@ -262,6 +266,13 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
   <div id="dash" class="hide">
   <div class="stats" id="stats"></div>
   <div class="responseActions" style="justify-content:flex-start;gap:10px;margin-top:18px"><button class="btn" id="refreshResponses" type="button" style="margin:0;padding:10px 20px">Refresh responses</button><button class="btn" id="lock" style="margin:0;padding:10px 24px">Lock dashboard</button></div>
+  <section>
+    <h2>RSVP pages</h2>
+    <div class="rsvpChoices">
+      <a class="btn" href="?guest=day#rsvp">Day RSVP</a>
+      <a class="btn" href="?guest=evening#rsvp">Evening RSVP</a>
+    </div>
+  </section>
   <div class="chartGrid">
     <section class="chartPanel">
       <h2>Guest replies</h2>
@@ -299,7 +310,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
 <script>
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbyKXz_PQiLTMKcvoOaK-5Y6eNg-K0JvDySxiSJfTRhR7afSLjeJyxtbaFu0zsK3iiXcmQ/exec';
+const RSVP_ENDPOINT='https://script.google.com/macros/s/AKfycbxPPUs0Y-pOj30NjC8LhxWcvnFNuXZzEB7m3gPJ05TOj0WJIDI-uF0G09TTxg0Uh_vHgg/exec';
 const requestedGuestType=new URLSearchParams(location.search).get('guest');
 const guestType=['day','evening'].includes(requestedGuestType)?requestedGuestType:'';
 let rows=[],unlocked=false,totalInvitedDay=0,totalInvitedEvening=0,adminPassword='',adminRefreshTimer=null,refreshInProgress=false;
@@ -310,6 +321,49 @@ $('rsvpChoices').classList.toggle('hide',!!guestType);
 $('f').classList.toggle('hide',!guestType);
 $('rsvpTitle').textContent=guestType?`${guestType==='day'?'Day':'Evening'} guest RSVP`:'Will you join us?';
 $('inviteType').textContent=guestType?`This RSVP is for ${guestType} guests.`:'Choose the RSVP that matches your invitation.';
+const emailDomainTypos=new Map([
+ ['iclod.com','icloud.com'],['icloud.con','icloud.com'],['icloud.co','icloud.com'],
+ ['gmai.com','gmail.com'],['gmial.com','gmail.com'],['gmail.con','gmail.com'],['gmail.co','gmail.com'],['googlemail.con','googlemail.com'],
+ ['hotmial.com','hotmail.com'],['hotmai.com','hotmail.com'],['hotmail.con','hotmail.com'],['hotmail.co','hotmail.com'],
+ ['outlok.com','outlook.com'],['outllook.com','outlook.com'],['outlook.con','outlook.com'],['outlook.co','outlook.com'],
+ ['yaho.com','yahoo.com'],['yahoo.con','yahoo.com'],['yahoo.co','yahoo.com']
+]);
+const commonEmailDomains=['icloud.com','gmail.com','googlemail.com','hotmail.com','hotmail.co.uk','outlook.com','outlook.co.uk','live.com','live.co.uk','yahoo.com','yahoo.co.uk','aol.com','btinternet.com'];
+function oneEmailNameEditAway(a,b){
+ if(Math.abs(a.length-b.length)>1||a===b)return false;
+ let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;
+ if(a.length===b.length){
+  return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+ }
+ return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+}
+function suggestEmailDomain(domain){
+ if(commonEmailDomains.includes(domain))return '';
+ const knownTypo=emailDomainTypos.get(domain);
+ if(knownTypo)return knownTypo;
+ const dot=domain.indexOf('.');
+ if(dot<1)return '';
+ const name=domain.slice(0,dot),suffix=domain.slice(dot);
+ const matches=commonEmailDomains.filter(candidate=>{
+  const candidateDot=candidate.indexOf('.');
+  return candidate.slice(candidateDot)===suffix&&oneEmailNameEditAway(name,candidate.slice(0,candidateDot));
+ });
+ return matches.length===1?matches[0]:'';
+}
+function updateEmailSuggestion(){
+ const email=$('email').value.trim(),at=email.lastIndexOf('@'),domain=email.slice(at+1).toLowerCase();
+ const suggestedDomain=at>0&&email.indexOf('@')===at?suggestEmailDomain(domain):'',container=$('emailSuggestion');
+ const suggestion=suggestedDomain?email.slice(0,at+1)+suggestedDomain:'';
+ if(suggestion&&container.querySelector('button')?.textContent===suggestion)return;
+ container.replaceChildren();
+ if(!suggestedDomain)return;
+ const button=document.createElement('button');
+ button.type='button';button.textContent=suggestion;
+ button.addEventListener('click',()=>{$('email').value=suggestion;updateEmailSuggestion();$('email').focus()});
+ container.append('Did you mean ',button,'? You can still use the address you entered.');
+}
+$('email').addEventListener('input',updateEmailSuggestion);
+$('email').addEventListener('change',updateEmailSuggestion);
 function toggleGuestDietFields(){const accepted=document.querySelector('input[name=a]:checked')?.value==='yes';document.querySelectorAll('.guestDietField').forEach(field=>field.classList.toggle('hide',!accepted))}
 document.querySelectorAll('input[name=a]').forEach(r=>r.addEventListener('change',toggleGuestDietFields));
 const dietOptions=['None','Vegetarian','Vegan','Gluten-free','Dairy-free','Halal','Kosher','Other'];
