@@ -172,6 +172,7 @@ footer{text-align:center;color:var(--soft);padding:30px 0 48px;font-size:15px}
   <section id="rsvp">
     <h2 id="rsvpTitle">Will you join us?</h2>
     <p id="inviteType" style="color:var(--soft)">Choose the RSVP that matches your invitation.</p>
+    <p id="invitedOnly" class="hide" style="color:var(--soft)">Please only fill out for people named on the invitation.</p>
     <div id="rsvpChoices" class="rsvpChoices">
       <a class="btn" href="?guest=day#rsvp">Day guest RSVP</a>
       <a class="btn" href="?guest=evening#rsvp">Evening guest RSVP</a>
@@ -319,6 +320,7 @@ $('daySchedule').classList.toggle('hide',guestType==='evening');
 $('eveningSchedule').classList.toggle('hide',guestType==='day');
 $('rsvpChoices').classList.toggle('hide',!!guestType);
 $('f').classList.toggle('hide',!guestType);
+$('invitedOnly').classList.toggle('hide',!guestType);
 $('rsvpTitle').textContent=guestType?`${guestType==='day'?'Day':'Evening'} guest RSVP`:'Will you join us?';
 $('inviteType').textContent=guestType?`This RSVP is for ${guestType} guests.`:'Choose the RSVP that matches your invitation.';
 const emailDomainTypos=new Map([
